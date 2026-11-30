@@ -1,50 +1,50 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# AccountingAgent Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Arquitetura Neuro-Simbólica & Harness-First
+O **AccountingAgent** combina raciocínio probabilístico (LLMs) com regras determinísticas de domínio fiscal e contábil brasileiro. Cálculos tributários, validações estruturais e regras legais conhecidas **DEVEM** ser executados por código determinístico/ferramentas verificáveis — nunca delegados exclusivamente à geração livre do LLM. Todo fluxo agêntico deve operar com observabilidade, limites claros e guardrails de segurança (*Harness*).
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Human-in-the-Loop (HITL) & Auditabilidade (NON-NEGOTIABLE)
+Rotinas fiscais e contábeis exigem rastreabilidade completa. Toda proposta de lançamento ou classificação gerada pelo agente **DEVE** incluir saída estruturada, justificativa explícita, evidências de origem e grau de confiança. Ações de impacto contábil/fiscal devem respeitar checkpoints de aprovação humana (*Human-in-the-Loop*) com trilha de auditoria preservada.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Fluxo de Maturidade em 6 Etapas & Modularidade
+O sistema evolui de forma incremental seguindo as 6 etapas — **Receber → Interpretar → Propor → Validar → Aprovar → Operar** — com responsabilidades isoladas nos pacotes de `src/accounting_agent/`:
+- `llm/`: clientes, provedores e abstrações de modelos de linguagem;
+- `agents/`: loops de decisão, planejamento e orquestração;
+- `tools/`: ferramentas determinísticas executáveis (extração, cálculos, consultas);
+- `skills/`: capacidades modulares e fluxos especializados de domínio contábil;
+- `config.py`: carregamento e validação centralizada de configurações.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Qualidade, Testes & Experimentação Documentada
+- Stack principal em **Python 3.11+**, gerenciada via `pyproject.toml`.
+- Funcionalidades novas e correções devem incluir testes automatizados em `tests/` executáveis com `pytest`.
+- Experimentos de limites de modelos (variação estocástica, alucinação por ausência de contexto, injeção de contexto) devem ser registrados em `docs/`.
+- Credenciais e chaves de API **NUNCA** podem ser versionadas; usar variáveis de ambiente documentadas em `.env.example` com `.env` ignorado pelo Git.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Governança por Architectural Decision Records (ADRs)
+Decisões arquiteturais significativas são registradas em `docs/adr/` no formato **MADR** (`docs/adr/0000-template.md`), indexadas em `docs/adr/README.md` e operadas pela skill `.agents/skills/adr/SKILL.md`:
+- **Antes de planejar (`speckit-plan`):** o agente **DEVE** consultar os ADRs vigentes (`Aceito`) e descartados (`Rejeitado`/`Substituído`) em `docs/adr/` para garantir alinhamento.
+- **Após planejar:** todo `plan.md` deve ser verificado contra os ADRs vigentes; qualquer conflito exige revisão do plano ou proposição explícita de um novo ADR que marque o anterior como `Substituído`.
+- **Imutabilidade:** ADRs antigos nunca são apagados — apenas atualizados em status (`Substituído` ou `Depreciado`).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Restrições Técnicas e de Segurança
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **Domínio:** conformidade fiscal e contábil brasileira (incluindo transição da Reforma Tributária).
+- **Segurança:** validação rigorosa de entradas externas (PDFs, XMLs, imagens/OCR), prevenção contra prompt injection em documentos fiscais e proteção de dados sensíveis em logs.
+- **Simplicidade (YAGNI):** introduzir dependências externas apenas quando justificadas; evitar runtimes adicionais desnecessários fora do ecossistema Python.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Fluxo de Desenvolvimento (Spec-Driven Development)
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. Especificar a feature com `speckit-specify` (e refinar com `speckit-clarify` quando houver ambiguidades).
+2. Consultar `docs/adr/` e planejar com `speckit-plan`, validando conformidade com esta constituição e com os ADRs vigentes.
+3. Registrar novas decisões arquiteturais relevantes em `docs/adr/` (via skill `adr`).
+4. Quebrar em tarefas com `speckit-tasks`, validar consistência com `speckit-analyze` e implementar com `speckit-implement`.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Esta constituição prevalece sobre práticas informais e orienta todas as fases do Spec Kit (`specify`, `plan`, `tasks`, `implement`).
+- Alterações nesta constituição exigem justificativa explícita, atualização da versão semântica abaixo e, quando envolverem mudança arquitetural relevante, registro correspondente em `docs/adr/`.
+- Toda revisão de PR ou plano deve verificar conformidade com os princípios I–V e com os ADRs vigentes em `docs/adr/`.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-11-30 | **Last Amended**: 2026-11-30
