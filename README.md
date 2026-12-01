@@ -31,8 +31,9 @@ O projeto segue uma abordagem **neuro-simbólica** e orientada a **Harness**, co
 
 Abaixo está o mapa mental consolidado da trilha **Engenharia de Agentes de IA em Produção**. Este documento visual é um material vivo e **será atualizado continuamente ao longo do andamento das 24 aulas**, acompanhando a evolução arquitetural e técnica do **AccountingAgent**.
 
-![Mapa Mental das Aulas - Engenharia de Agentes de IA em Produção](assets/mapamental.png)
-[Link](https://vsvasconcelos.github.io/accounting-agent/)
+[![Mapa Mental das Aulas - Engenharia de Agentes de IA em Produção](assets/mapamental.png)](https://vsvasconcelos.github.io/accounting-agent/)
+
+*Clique na imagem acima para abrir o mapa mental interativo.*
 
 ---
 
