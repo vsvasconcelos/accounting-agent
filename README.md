@@ -49,10 +49,38 @@ Abaixo está o mapa mental consolidado da trilha **Engenharia de Agentes de IA e
 
 ---
 
+## 📐 Metodologia: Spec-Driven Development & ADRs
+
+### Spec-Driven Development (GitHub Spec Kit)
+
+Este projeto é desenvolvido utilizando **Spec-Driven Development** (*desenvolvimento orientado por especificação*) com o [**GitHub Spec Kit**](https://github.com/github/spec-kit). Antes de escrever código, cada funcionalidade passa por um ciclo estruturado e versionado no repositório:
+
+1. **Constituição** ([`.specify/memory/constitution.md`](.specify/memory/constitution.md)) — princípios arquiteturais, restrições de domínio e regras de governança que regem todo o projeto.
+2. **Especificação (`speckit-specify` / `speckit-clarify`)** — definição clara de requisitos, critérios de aceite e casos de borda em `specs/`.
+3. **Planejamento (`speckit-plan`)** — desenho técnico alinhado à constituição e às decisões arquiteturais vigentes.
+4. **Tarefas e Implementação (`speckit-tasks` → `speckit-implement`)** — quebra incremental em tarefas executáveis e verificáveis.
+
+### Architectural Decision Records (ADRs)
+
+**ADRs (*Architectural Decision Records*)** são registros curtos e versionados em Git que documentam *por que* decisões arquiteturais relevantes foram tomadas — registrando o contexto, os condutores da decisão, as alternativas consideradas, a opção escolhida e seus *trade-offs*. Decisões antigas nunca são apagadas; quando mudam, um novo ADR é criado e o anterior recebe status `Substituído`, preservando a memória técnica do projeto.
+
+#### Como implementamos ADRs neste projeto
+
+Conforme registrado no [**ADR-0001**](docs/adr/0001-uso-de-adrs-e-spec-driven-development.md), adotamos uma integração nativa e enxuta com o Spec Kit, sem exigir runtimes adicionais (como Node.js/npm) nem depender de travas de versão de extensões externas:
+
+- **Padrão MADR em [`docs/adr/`](docs/adr/):** documentos em Markdown com metadados YAML (`status`, `date`, `supersedes`, `superseded-by`), baseados no template [`docs/adr/0000-template.md`](docs/adr/0000-template.md) e indexados em [`docs/adr/README.md`](docs/adr/README.md).
+- **Governança na Constituição:** o Princípio V da [Constituição](.specify/memory/constitution.md) exige que todo planejamento (`speckit-plan`) consulte e valide conformidade com os ADRs vigentes (`Aceito`) e descartados (`Rejeitado`/`Substituído`).
+- **Skill dedicada para o agente ([`.agents/skills/adr/SKILL.md`](.agents/skills/adr/SKILL.md)):** automatiza o ciclo de ADRs no Antigravity com três modos — **`context`** (carrega decisões vigentes antes de planejar), **`check`** (valida planos/specs contra os ADRs) e **`draft`/`new`** (gera novos ADRs sequenciais e atualiza o índice automaticamente).
+
+---
+
 ## 📁 Estrutura do Repositório
 
 ```text
 accounting-agent/
+├── .specify/                   # Configuração, constituição, templates e scripts do GitHub Spec Kit
+├── .agents/
+│   └── skills/                 # Skills integradas ao Antigravity (speckit-* e adr)
 ├── pyproject.toml              # Metadados do projeto, dependências e configuração de ferramentas
 ├── README.md                   # Documentação principal do repositório
 ├── .env.example                # Modelo de variáveis de ambiente (chaves de API e configurações)
@@ -64,7 +92,9 @@ accounting-agent/
 │       ├── skills/             # Capacidades modulares e fluxos especializados de domínio contábil
 │       └── config.py           # Carregamento e validação de configurações da aplicação
 ├── tests/                      # Testes unitários, de integração e avaliações automatizadas
+├── specs/                      # Especificações, planos e tarefas gerados pelo Spec Kit (sob demanda)
 └── docs/                       # Documentação técnica, registros de experimentos e anotações
+    └── adr/                    # Architectural Decision Records (MADR)
 ```
 
 ---
@@ -116,7 +146,7 @@ pytest
 
 ## 📚 Documentação e Experimentos
 
-Os registros de experimentos de limites dos modelos (variação estocástica, alucinação por ausência de contexto, injeção de contexto) e decisões arquiteturais estão documentados no diretório [`docs/`](docs/).
+Os registros de experimentos de limites dos modelos (variação estocástica, alucinação por ausência de contexto, injeção de contexto) estão documentados em [`docs/`](docs/), e as decisões arquiteturais do projeto em [`docs/adr/`](docs/adr/).
 
 ---
 
