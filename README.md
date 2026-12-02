@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)](#%EF%B8%8F-roadmap-dos-ciclos-24-semanas)
 
-Agente de IA voltado para automação, classificação e auditoria de rotinas fiscais e contábeis no cenário brasileiro — desenvolvido como projeto integrador da formação **Engenharia de Agentes de IA em Produção** (*AI for Experts* — **I2A2**).
+Agente de IA voltado para automação, classificação e auditoria de rotinas fiscais e contábeis no cenário brasileiro — desenvolvido como projeto integrador da formação **Engenharia de Agentes de IA em Produção** (*AI for Experts* — **[I2A2 Brasil](https://i2a2.org.br/)**).
 
 ---
 
@@ -159,4 +159,4 @@ Este projeto é distribuído sob a licença **MIT**. Consulte o arquivo [LICENSE
 
 ## 👤 Autor
 
-Desenvolvido por **[@vsvasconcelos](https://github.com/vsvasconcelos)** durante a formação **Engenharia de Agentes de IA em Produção — I2A2**
+Desenvolvido por **[Vagner Sanches Vasconcelos](https://www.linkedin.com/in/vsvasconcelos)** durante a formação **Engenharia de Agentes de IA em Produção — [I2A2 Brasil](https://i2a2.org.br/)**
