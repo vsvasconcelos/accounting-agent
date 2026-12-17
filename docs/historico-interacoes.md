@@ -1,0 +1,107 @@
+# Histórico de Interações — AccountingAgent
+
+Registro cronológico e resumido das interações, decisões técnicas, entregas e commits realizados com o agente neste repositório.
+
+> **Regra de manutenção:** este arquivo é atualizado continuamente ao final de cada interação relevante (conforme [`AGENTS.md`](../AGENTS.md)). Entradas antigas não são removidas para preservar a rastreabilidade do projeto.
+
+---
+
+## 2026-11-29
+
+### Conexão inicial com o GitHub e estrutura do repositório
+- **Pedido:** atualizar o repositório `https://github.com/vsvasconcelos/accounting-agent` a partir da pasta local recém-criada.
+- **Ações:**
+  - Inicializado Git local (`main`) e sincronizado com `origin/main` preservando `LICENSE` e `index.html`.
+  - Adicionados `__init__.py` nos pacotes de `src/accounting_agent/` (`agents`, `llm`, `skills`, `tools`) e `.gitkeep` em `docs/` e `tests/` para versionamento da estrutura de diretórios.
+  - Enviados `README.md` (com caminho `assets/mapamental.png`), `assets/mapamental.png` e `pyproject.toml`.
+- **Commit:** `94760f8` — `chore: adiciona estrutura inicial do projeto e atualiza mapa mental no README`.
+
+---
+
+## 2026-11-30
+
+### Inicialização do GitHub Spec Kit em projeto existente
+- **Pedido:** configurar o GitHub Spec Kit no projeto sem recriá-lo do zero (`specify init`).
+- **Ações:**
+  - Orientado uso de `specify init --here --force --integration agy --ignore-agent-tools` (com scripts `sh`) na branch `feat/setup-spec-kit`.
+  - Confirmado que a pasta `specs/` é criada sob demanda apenas na primeira execução de `speckit-specify`.
+  - Commitado setup (`.specify/` e 9 skills `speckit-*` em `.agents/skills/`), feito merge *fast-forward* na `main`, push e remoção da branch temporária.
+- **Commit:** `c255157` — `chore: inicializa GitHub Spec Kit com integração Antigravity`.
+
+### Adoção de ADRs nativos (MADR), skill `adr` e Constituição v1.0.0
+- **Pedido:** adotar ADRs no projeto após erro de compatibilidade na extensão `adrkit` (`<1.2.0` vs Spec Kit `1.4.5` + dependência de Node.js).
+- **Decisão:** escolhida **Opção 2 completa** — ADRs nativos em Markdown (MADR) integrados à Constituição do Spec Kit e operados por skill própria no Antigravity.
+- **Ações:**
+  - Criados `docs/adr/README.md`, `docs/adr/0000-template.md` e `docs/adr/0001-uso-de-adrs-e-spec-driven-development.md`.
+  - Criada skill `.agents/skills/adr/SKILL.md` com modos `context`, `check` e `draft`/`new`.
+  - Preenchido `.specify/memory/constitution.md` (`v1.0.0`) derivando Princípios I–IV do `README.md` e incluindo o Princípio V (governança por ADRs).
+  - Removido cache residual `.specify/extensions/`.
+- **Commit:** `866d518` — `docs: adiciona estrutura de ADRs (MADR), skill adr e constituição do projeto`.
+
+### Documentação de SDD/ADRs e mapa mental clicável no README
+- **Pedido:** documentar Spec-Driven Development (GitHub Spec Kit) e ADRs no `README.md`, e tornar a imagem do mapa mental clicável para abrir o link interativo.
+- **Ações:**
+  - Adicionada seção `📐 Metodologia: Spec-Driven Development & ADRs` e atualizada a árvore de diretórios no `README.md`.
+  - Imagem `assets/mapamental.png` envolvida em link para `https://vsvasconcelos.github.io/accounting-agent/` com legenda clicável.
+- **Commits:**
+  - `4b6079e` — `docs: documenta Spec-Driven Development (GitHub Spec Kit) e ADRs no README`.
+  - `378a79b` — `docs: torna imagem do mapa mental clicável no README`.
+
+---
+
+## 2026-12-01
+
+### Atualização de links no README e notebook da Aula 1
+- **Pedido:** atualizar o GitHub com alterações no `README.md` e o notebook demo da Aula 1.
+- **Ações:**
+  - Verificado `docs/aula1_OpenRouter_Colab_App_Demo.ipynb` contra exposição de chaves de API.
+  - Corrigido link do LinkedIn no `README.md` adicionando `https://`.
+- **Commit:** `f6df617` — `docs: atualiza links no README e adiciona notebook demo da aula 1`.
+
+---
+
+## 2026-12-03
+
+### Atualização do mapa mental, reorganização de `docs/testes/` e correção do GitHub Pages
+- **Pedido:** enviar atualização do mapa mental (`index.html` e `assets/mapamental.png`), mover notebook para `docs/testes/` e investigar por que o GitHub Pages não refletia o novo `index.html` (além do e-mail de falha do workflow `pages build and deployment`).
+- **Ações:**
+  - Removido arquivo residual `index.html:Zone.Identifier` (Windows/WSL) e enviado commit de atualização.
+  - Diagnosticada falha do build Jekyll no GitHub Pages (causada por `date: YYYY-MM-DD` no frontmatter de `docs/adr/0000-template.md`).
+  - Adicionado `.nojekyll` na raiz, destravando o deploy direto do `index.html` em `https://vsvasconcelos.github.io/accounting-agent/` (verificado via `last-modified`).
+- **Commits:**
+  - `f1d546a` — `docs: atualiza mapa mental e move notebook da aula 1 para docs/testes`.
+  - `ac0a92a` — `chore: adiciona .nojekyll para publicar index.html no GitHub Pages sem Jekyll`.
+
+---
+
+## 2026-12-15
+
+### Atualização do mapa mental — Aula 2 (Parte 2)
+- **Pedido:** publicar no GitHub a atualização do mapa mental interativo (`index.html`) e da imagem (`assets/mapamental.png`) com a parte 2 da Aula 2.
+- **Commits:**
+  - `4685c5e` — `docs: atualiza mapa mental interativo com a segunda parte da aula 2`.
+  - `5a0820e` — `docs: atualiza imagem do mapa mental com a parte 2 da aula 2`.
+
+---
+
+## 2026-12-16
+
+### Upgrade do GitHub Spec Kit para `1.5.2.dev0`
+- **Pedido:** verificar versão instalada (`1.4.5`), atualizar o GitHub Spec Kit para `1.5.0+` com integração nativa `agy`, auditar o `git diff` garantindo preservação de `constitution.md`, `spec.md` e `plan.md`, e avaliar impactos.
+- **Ações:**
+  - Atualizado `specify-cli` via `pip` (`miniforge3`) de `git+https://github.com/github/spec-kit.git` → `specify 1.5.2.dev0`.
+  - Executado `specify integration upgrade agy` (18 arquivos gerenciados atualizados em `.agents/skills/speckit-*/` e `.specify/`).
+  - Auditado diff completo: `constitution.md`, `.agents/skills/adr/SKILL.md` e `docs/adr/` 100% preservados; nenhum impacto negativo no fluxo.
+- **Commit:** `02e6087` — `chore: atualiza GitHub Spec Kit e integração agy para 1.5.2.dev0`.
+
+---
+
+## 2026-12-17
+
+### Auditoria do histórico de conversas, origem da Constituição e automação de registro
+- **Pedido:** consultar todo o histórico de conversas do projeto, esclarecer como/quando os princípios do `.specify/memory/constitution.md` foram definidos, exportar o histórico resumido para `docs/` e tornar essa atualização contínua para todas as próximas interações.
+- **Ações:**
+  - Verificado via `ConversationService` que todo o histórico do projeto estava na conversa `7776e780-a573-4484-a86e-dffa8efc509c`.
+  - Esclarecido que a `constitution.md` (`v1.0.0`) foi preenchida em `30/11/2026` (commit `866d518`) a partir do `README.md` durante o setup de ADRs, sem passar ainda pelo workflow formal interativo de `/speckit-constitution`.
+  - Criado este log em `docs/historico-interacoes.md` e a regra permanente em `AGENTS.md` para atualizar o histórico automaticamente em todas as próximas interações.
+  - Commit e `push` de `AGENTS.md` e `docs/historico-interacoes.md` realizados na branch `main`.
