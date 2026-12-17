@@ -1,5 +1,7 @@
 # AccountingAgent Constitution
 
+> **Sobre este documento:** A *Constitution* define os princípios e regras inegociáveis do projeto no Spec-Driven Development (SDD). Ela funciona como contrato-base para humanos e agentes de IA, garantindo que especificações, planos, tarefas e implementações permaneçam alinhados ao domínio e às decisões arquiteturais vigentes. É criada no início do projeto (via `/speckit-constitution`) e alterada apenas de forma versionada e justificada.
+
 ## Core Principles
 
 ### I. Arquitetura Neuro-Simbólica & Harness-First

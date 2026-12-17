@@ -105,3 +105,9 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Esclarecido que a `constitution.md` (`v1.0.0`) foi preenchida em `30/11/2026` (commit `866d518`) a partir do `README.md` durante o setup de ADRs, sem passar ainda pelo workflow formal interativo de `/speckit-constitution`.
   - Criado este log em `docs/historico-interacoes.md` e a regra permanente em `AGENTS.md` para atualizar o histórico automaticamente em todas as próximas interações.
   - Commit e `push` de `AGENTS.md` e `docs/historico-interacoes.md` realizados na branch `main`.
+- **Commit:** `cf1cfcb` — `docs: adiciona histórico de interações e regra de registro contínuo em AGENTS.md`.
+
+### Commit das alterações pendentes (Constituição e Desafio do Ciclo 1)
+- **Pedido:** commitar todas as alterações pendentes no repositório.
+- **Ações:**
+  - Commit e `push` na `main` das alterações em `.specify/memory/constitution.md` e da adição de `docs/desafio_1/desafio_ciclo_1.pdf` (verificados sem arquivos residuais ou segredos).
