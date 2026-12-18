@@ -130,3 +130,15 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Gerado e validado o checklist de qualidade em `specs/001-cycle1-planning-execution/checklists/requirements.md` (16/16 itens aprovados, zero marcadores `[NEEDS CLARIFICATION]`).
   - Criada e ativada a branch Git `001-cycle1-planning-execution` alinhada à pasta da spec, e atualizada `specs/001-cycle1-planning-execution/spec.md` in-place com os 8 pontos explícitos do enunciado revisado.
   - Commit e `push` da especificação e do histórico realizados na branch `001-cycle1-planning-execution`.
+- **Commits:**
+  - `f716aca` — `docs: adiciona especificação e checklist do Ciclo 1 (001-cycle1-planning-execution)`.
+  - `716cb88` — `docs: registra clarificação Q1 (persistência) na spec do Ciclo 1` (também feito merge *fast-forward* na `main` e `push`).
+
+### Clarificação da Spec do Ciclo 1 (`/speckit-clarify`)
+- **Pedido:** clarificar 4 pontos críticos da spec (`001-cycle1-planning-execution`): persistência do plano de contas/lançamentos, tratamento de falhas de ferramenta, limite de iterações do *agent loop* e formato das evidências.
+- **Decisões incorporadas em `specs/001-cycle1-planning-execution/spec.md`:**
+  - **Q1 (Persistência):** plano de contas em arquivo estruturado local versionado + lançamentos registrados em arquivo local de saída (com suporte a modo em memória nos testes).
+  - **Q2 (Falhas de ferramenta):** erro de validação/dado inválido → logar, ajustar plano/proposta e tentar até 2 correções dentro do limite global; falha técnica de ferramenta → 1 retentativa e encerramento imediato com mensagem clara se persistir.
+  - **Q3 (Limite de iterações):** padrão configurável de **8 iterações**, contando cada ciclo de chamada ao modelo / execução de ferramenta.
+  - **Q4 (Evidências):** saída formatada no terminal + salvamento automático de arquivo de evidência legível por execução em pasta local de logs/evidências (sem expor segredos).
+  - Checklist `specs/001-cycle1-planning-execution/checklists/requirements.md` revalidado (`16/16` itens aprovados, sem regressões).
