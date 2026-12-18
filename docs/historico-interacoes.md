@@ -111,3 +111,12 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
 - **Pedido:** commitar todas as alterações pendentes no repositório.
 - **Ações:**
   - Commit e `push` na `main` das alterações em `.specify/memory/constitution.md` e da adição de `docs/desafio_1/desafio_ciclo_1.pdf` (verificados sem arquivos residuais ou segredos).
+- **Commit:** `499be9f` — `docs: atualiza constituição, adiciona desafio do ciclo 1 e registra histórico`.
+
+### Emenda da Constituição para `v1.1.0` (`/speckit-constitution` — Ciclo 1)
+- **Pedido:** atualizar `.specify/memory/constitution.md` para `v1.1.0` (`Last Amended: 2026-12-17`) incorporando as demandas gerais do Ciclo 1 (`AccountingAgent 0.4`), sem incluir detalhes específicos do desafio.
+- **Decisões e ações:**
+  - Preservados os Princípios I–V (mantendo a numeração do Princípio V de ADRs), a estrutura modular de `src/accounting_agent/` e a governança por ADRs em `docs/adr/`.
+  - Expandidos os Princípios I (partidas dobradas obrigatórias e validação determinística em código), II (logs claros de plano, chamadas de ferramentas e resultado) e IV (execução real sem respostas fixas/mockups, LangChain quando aplicável, `.env` no `.gitignore`, `README.md`, commits frequentes, tags por marco como `v0.4` e licença MIT).
+  - Adicionado Princípio VI (Planejamento Explícito em lista ordenada registrada em log, Agent Loop com critério de parada/limite de iterações/resiliência a falhas e uso obrigatório de ferramentas via *function calling* sem embutir planos de contas inteiros no prompt).
+  - Adicionado *Sync Impact Report* como comentário HTML temporário no topo de `.specify/memory/constitution.md` e posteriormente removido antes do commit, conforme solicitado.
