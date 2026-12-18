@@ -120,3 +120,13 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Expandidos os Princípios I (partidas dobradas obrigatórias e validação determinística em código), II (logs claros de plano, chamadas de ferramentas e resultado) e IV (execução real sem respostas fixas/mockups, LangChain quando aplicável, `.env` no `.gitignore`, `README.md`, commits frequentes, tags por marco como `v0.4` e licença MIT).
   - Adicionado Princípio VI (Planejamento Explícito em lista ordenada registrada em log, Agent Loop com critério de parada/limite de iterações/resiliência a falhas e uso obrigatório de ferramentas via *function calling* sem embutir planos de contas inteiros no prompt).
   - Adicionado *Sync Impact Report* como comentário HTML temporário no topo de `.specify/memory/constitution.md` e posteriormente removido antes do commit, conforme solicitado.
+- **Commit:** `861ee0b` — `docs: atualiza constituição para v1.1.0 com diretrizes gerais do Ciclo 1`.
+
+### Especificação do Desafio do Ciclo 1 (`/speckit-specify` — `001-cycle1-planning-execution`)
+- **Pedido:** especificar o workflow agentic do `AccountingAgent 0.4` para o Desafio do Ciclo 1 (Planning e Execução), cobrindo Operação A (obrigatória), Operações B e C (generalização), plano explícito registrado em log, agent loop com ferramentas via *function calling* (sem embutir o plano de contas no prompt), partidas dobradas com validação determinística em código e execução real com logs/evidências.
+- **Ações:**
+  - Criado diretório `specs/001-cycle1-planning-execution/` e persistido em `.specify/feature.json`.
+  - Redigida a especificação em `specs/001-cycle1-planning-execution/spec.md` (4 User Stories priorizadas, 6 Edge Cases, FR-001 a FR-011, 6 Key Entities, SC-001 a SC-005 e Assumptions alinhadas ao `docs/desafio_1/desafio_ciclo_1.pdf` e à `constitution.md` v1.1.0).
+  - Gerado e validado o checklist de qualidade em `specs/001-cycle1-planning-execution/checklists/requirements.md` (16/16 itens aprovados, zero marcadores `[NEEDS CLARIFICATION]`).
+  - Criada e ativada a branch Git `001-cycle1-planning-execution` alinhada à pasta da spec, e atualizada `specs/001-cycle1-planning-execution/spec.md` in-place com os 8 pontos explícitos do enunciado revisado.
+  - Commit e `push` da especificação e do histórico realizados na branch `001-cycle1-planning-execution`.
