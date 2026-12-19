@@ -237,3 +237,12 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Durante a coleta real via CLI, identificado caso real de *Harness* em que o modelo enviou `{"filtro": "none"}` para `consultar_plano_de_contas`; endurecido `ChartOfAccountsRepository.list_accounts()` em `src/accounting_agent/skills/chart_of_accounts.py` (tratando `"none"`, `"null"`, `"*"`, `"all"`, `"todas"`, `"todos"` como busca completa) e coberto em `tests/unit/test_chart_of_accounts.py`.
   - Coletadas 4 evidências reais em `output/evidencias/` via `.venv/bin/accounting-agent` (Operações A, B, C com `exit code 0` e entrada sem valor com `exit code 1` sem inventar lançamento), `3` lançamentos válidos em `output/lancamentos.json` e `0` segredos vazados.
   - Tarefas `T023`–`T024` marcadas `[X]` em `specs/001-cycle1-planning-execution/tasks.md`.
+- **Commit:** `6b0557b` — `test: conclui Phase 6 (US4 — testes de evidência/sanitização, hardening de filtro e coleta real CLI)`.
+
+### Implementação incremental (`/speckit-implement`) — Phase 7: Documentação, Validação Final e Tag `v0.4` (`T025`–`T028`)
+- **Pedido:** commitar Phase 6, executar Phase 7 (`T025`–`T028`), preparar merge local na `main` com tag anotada `v0.4` e pausar antes do push final para conferência do diff e do `git log`.
+- **Ações:**
+  - Atualizados `README.md` (status Ciclo 1 concluído, árvore completa de diretórios, instruções de `.env`/OpenRouter, execução via CLI `accounting-agent`, localização de `output/evidencias/` e comandos `pytest` / `pytest -m live`) e `specs/README.md` (`v0.4`).
+  - Executada validação final (`pytest -v` 29/29 offline + `git check-ignore` + conferência `quickstart.md`).
+  - Tarefas `T025`–`T028` marcadas `[X]` em `specs/001-cycle1-planning-execution/tasks.md` (**28/28 concluídas**).
+  - Preparado commit da Phase 7, merge *fast-forward* local na `main` e tag anotada local `v0.4` (aguardando confirmação final do usuário para `push` de `main` e `v0.4`).

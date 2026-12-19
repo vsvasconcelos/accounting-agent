@@ -41,7 +41,7 @@ Abaixo está o mapa mental consolidado da trilha **Engenharia de Agentes de IA e
 
 | Ciclo       |  Aulas  | Foco Principal                                                      |     Status     |
 | :---------- | :-----: | :------------------------------------------------------------------ | :------------: |
-| **Ciclo 1** |  1 a 4  | Fundamentos de Agentes (*agent loop*, *tools* e planejamento)       | 🔄 Em andamento |
+| **Ciclo 1** |  1 a 4  | Fundamentos de Agentes (*agent loop*, *tools* e planejamento)       | ✅ Concluído (`v0.4`) |
 | **Ciclo 2** |  5 a 8  | Tools, Skills, *Context Engineering*, saídas estruturadas e MCP     |  ⏳ Planejado   |
 | **Ciclo 3** | 9 a 12  | Memória persistente, *Agentic RAG* e gestão de conhecimento         |  ⏳ Planejado   |
 | **Ciclo 4** | 13 a 16 | Sistemas Multiagentes (orquestração, cooperação e grafos de estado) |  ⏳ Planejado   |
@@ -82,19 +82,28 @@ accounting-agent/
 ├── .specify/                   # Configuração, constituição, templates e scripts do GitHub Spec Kit
 ├── .agents/
 │   └── skills/                 # Skills integradas ao Antigravity (speckit-* e adr)
-├── pyproject.toml              # Metadados do projeto, dependências e configuração de ferramentas
+├── data/
+│   └── plano_de_contas.json    # Plano de contas simplificado (7 contas, fora do prompt)
+├── output/                     # Gerado em execução (ignorado pelo Git)
+│   ├── lancamentos.json        # Lançamentos contábeis validados e persistidos
+│   └── evidencias/             # Evidências Markdown cronológicas por execução
+├── pyproject.toml              # Metadados v0.4.0, dependências Python 3.11+, CLI e pytest
 ├── README.md                   # Documentação principal do repositório
-├── .env.example                # Modelo de variáveis de ambiente (chaves de API e configurações)
+├── .env.example                # Modelo de variáveis de ambiente (OpenRouter e configurações)
 ├── src/
 │   └── accounting_agent/       # Código-fonte principal do pacote
-│       ├── llm/                # Clientes, provedores e abstrações de modelos de linguagem
-│       ├── agents/             # Definição dos agentes, loops de decisão e orquestração
-│       ├── tools/              # Ferramentas executáveis pelos agentes (extração, cálculos, consultas)
-│       ├── skills/             # Capacidades modulares e fluxos especializados de domínio contábil
-│       └── config.py           # Carregamento e validação de configurações da aplicação
-├── tests/                      # Testes unitários, de integração e avaliações automatizadas
-├── specs/                      # Especificações, planos e tarefas gerados pelo Spec Kit (sob demanda)
-└── docs/                       # Documentação técnica, registros de experimentos e anotações
+│       ├── __main__.py         # Execução via `python -m accounting_agent`
+│       ├── cli.py              # Interface CLI (`accounting-agent`)
+│       ├── config.py           # Carregamento e validação de configurações (.env)
+│       ├── llm/                # Factory OpenRouter via LangChain (`ChatOpenAI`)
+│       ├── agents/             # Prompts, planner, evidence recorder e agent loop controlado
+│       ├── tools/              # Ferramentas LangChain via function calling
+│       └── skills/             # Modelos Pydantic, plano de contas, partidas dobradas e ledger
+├── tests/
+│   ├── unit/                   # Testes unitários determinísticos offline
+│   └── integration/            # Testes de resiliência do loop + testes live (`@pytest.mark.live`)
+├── specs/                      # Especificações, planos e tarefas gerados pelo Spec Kit
+└── docs/                       # Documentação técnica, histórico, referências e experimentos
     └── adr/                    # Architectural Decision Records (MADR)
 ```
 
@@ -129,18 +138,42 @@ source .venv/bin/activate  # Linux/macOS
 pip install -e ".[dev]"
 ```
 
-### 4. Configurar variáveis de ambiente
+### 4. Configurar variáveis de ambiente (OpenRouter)
 
-Copie o arquivo de exemplo e preencha com suas credenciais (o arquivo `.env` permanece ignorado pelo Git):
+Copie o arquivo de exemplo e preencha com sua chave real do [OpenRouter](https://openrouter.ai/) (`OPENROUTER_API_KEY`) e um modelo com suporte confiável a *tool/function calling* em `OPENROUTER_MODEL` (o arquivo `.env` permanece ignorado pelo Git):
 
 ```bash
 cp .env.example .env
 ```
 
-### 5. Executar os testes
+### 5. Executar o agente via CLI (AccountingAgent 0.4)
 
 ```bash
-pytest
+# Operação A (obrigatória — Ciclo 1)
+accounting-agent "Pagamento do aluguel do escritório referente a novembro de 2026, no valor de R$ 2.500,00, por transferência bancária."
+
+# Operação B (generalização)
+accounting-agent "Compra de material de escritório à vista, no valor de R$ 480,00, paga em dinheiro."
+
+# Operação C (generalização)
+accounting-agent "Recebimento de R$ 1.200,00 de um cliente, referente a uma duplicata, depositado na conta bancária."
+
+# Também funciona via módulo Python:
+python -m accounting_agent --help
+```
+
+Cada execução exibe o plano explícito, as chamadas de ferramentas e o lançamento validado no terminal, salvando automaticamente:
+- **Evidência Markdown (sanitizada):** `output/evidencias/evidencia_<timestamp>_<slug>.md`
+- **Lançamentos persistidos:** `output/lancamentos.json`
+
+### 6. Executar os testes (`pytest`)
+
+```bash
+# Suíte determinística offline (unitários + resiliência do agent loop)
+pytest -v
+
+# Testes ponta a ponta reais contra o OpenRouter (requer OPENROUTER_API_KEY no .env)
+pytest -m live -s -v
 ```
 
 ---
