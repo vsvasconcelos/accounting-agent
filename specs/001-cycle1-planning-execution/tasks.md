@@ -96,7 +96,7 @@ description: "Lista de tarefas executáveis e ordenadas por dependências para o
 
 **Independent Test**: Rodar `pytest -m live -k "operacao_b or operacao_c" -s` contra o OpenRouter real e verificar Débito `4.1.1` / Crédito `1.1.1` (`R$ 480,00`) para B e Débito `1.1.2` / Crédito `1.1.3` (`R$ 1.200,00`) para C.
 
-- [ ] T022 [US2] **[LIVE-LLM]** Adicionar cenários reais `@pytest.mark.live` para as Operações B e C em `tests/integration/test_live_operations.py` (depende de T019, T020 e `OPENROUTER_API_KEY` real) verificando geração de plano próprio, uso das duas ferramentas, lançamentos exatos (`4.1.1`/`1.1.1` `480.00` e `1.1.2`/`1.1.3` `1200.00`) e duração total `< 30s` por operação (`SC-005`) sem nenhuma regra fixa por operação em `src/accounting_agent/` — **Critério de conclusão:** `pytest -m live -s` passa para Operações A, B e C com LLM real.
+- [X] T022 [US2] **[LIVE-LLM]** Adicionar cenários reais `@pytest.mark.live` para as Operações B e C em `tests/integration/test_live_operations.py` (depende de T019, T020 e `OPENROUTER_API_KEY` real) verificando geração de plano próprio, uso das duas ferramentas, lançamentos exatos (`4.1.1`/`1.1.1` `480.00` e `1.1.2`/`1.1.3` `1200.00`) e duração total `< 30s` por operação (`SC-005`) sem nenhuma regra fixa por operação em `src/accounting_agent/` — **Critério de conclusão:** `pytest -m live -s` passa para Operações A, B e C com LLM real.
 
 **Checkpoint Phase 5**: Generalização real comprovada para as três operações do desafio (A obrigatória + B e C opcionais).
 

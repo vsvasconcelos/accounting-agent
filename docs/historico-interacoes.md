@@ -220,3 +220,11 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Criada suíte determinística `tests/integration/test_agent_loop_resilience.py` cobrindo 7 cenários: recuperação de erro de validação, encerramento após 2 tentativas de correção, recuperação de falha técnica na 1ª retentativa, encerramento após falha técnica persistente, estouro de `max_iterations`, entrada vazia e verificação de zero plano de contas embutido nos prompts / encerramento limpo em dados faltantes.
   - Executado `.venv/bin/pytest -v`: **26 passed, 1 deselected in 0.49s**.
   - Tarefas `T020`–`T021` marcadas `[X]` em `specs/001-cycle1-planning-execution/tasks.md`.
+- **Commit:** `81d8420` — `test: conclui Phase 4 (US3 — resiliência do agent loop, retries e limite de iterações)`.
+
+### Implementação incremental (`/speckit-implement`) — Phase 5: Generalização Real Operações B e C (`T022`)
+- **Pedido:** commitar a Phase 4 e avançar para a Phase 5 (`T022` — generalização real das Operações B e C no OpenRouter), pausando para conferência antes da Phase 6.
+- **Ações:**
+  - Adicionados testes `@pytest.mark.live` para **Operação B** e **Operação C** em `tests/integration/test_live_operations.py`.
+  - Executado `.venv/bin/pytest -m live -k "operacao_b or operacao_c" -s -v` contra OpenRouter (`nvidia/nemotron-3.5-super-vl:free`): **2 passed in 41.92s** (Operação B: Débito `4.1.1`, Crédito `1.1.1`, `R$ 480,00`, `3/8` iterações; Operação C: Débito `1.1.2`, Crédito `1.1.3`, `R$ 1.200,00`, `2/8` iterações; ambas `< 30s` e sem regras fixas em `src/`).
+  - Tarefa `T022` marcada `[X]` em `specs/001-cycle1-planning-execution/tasks.md`.
