@@ -159,3 +159,11 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
 ### Commit da pasta `docs/referencias/`
 - **Pedido:** commitar e enviar `docs/referencias/` na branch `001-cycle1-planning-execution`.
 - **Ações:** adicionado `docs/referencias/turn ideas into AI agents.md` e enviado para `origin/001-cycle1-planning-execution`.
+- **Commit:** `5ff35e2` — `docs: adiciona material de referência em docs/referencias e atualiza histórico`.
+
+### Documentação didática dos artefatos do plano, índice `specs/README.md` e tag `v0.4-plan`
+- **Pedido:** adicionar callouts introdutórios (`> **Sobre este documento:**`) no topo dos artefatos de `/speckit-plan`, conectar `plan.md` a `docs/adr/` via links relativos, criar índice enxuto `specs/README.md` ligado ao `README.md` e registrar o marco com commit e tag de fase no Git.
+- **Ações:**
+  - Adicionados callouts didáticos em `plan.md`, `research.md`, `data-model.md`, `contracts/tools-and-cli.md` e `quickstart.md`, além de links relativos no `plan.md` para `ADR-0001`, `ADR-0002` e `ADR-0003`.
+  - Criado índice de navegação `specs/README.md` e linkado na seção `📚 Documentação e Experimentos` do `README.md`.
+  - Registrado commit na branch `001-cycle1-planning-execution` e criada tag anotada `v0.4-plan` enviada ao GitHub.

@@ -1,5 +1,7 @@
 # Contracts: Tools, CLI & Evidence Format (Ciclo 1 — AccountingAgent 0.4)
 
+> **Sobre este documento:** Especifica os contratos externos e de integração do ciclo — schemas das ferramentas via *function calling*, variáveis de ambiente (`.env`), interface CLI e estrutura do arquivo de evidência gerado em cada execução.
+
 **Feature**: `001-cycle1-planning-execution` | **Date**: 2026-12-19
 
 ---

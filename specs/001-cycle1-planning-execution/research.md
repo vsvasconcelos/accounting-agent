@@ -1,5 +1,7 @@
 # Phase 0 Research: Workflow Agentic de Planejamento e Execução (Ciclo 1 — AccountingAgent 0.4)
 
+> **Sobre este documento:** Consolida as investigações e escolhas técnicas feitas durante o planejamento (`/speckit-plan`), registrando alternativas avaliadas antes da geração do código.
+
 **Feature**: `001-cycle1-planning-execution` | **Date**: 2026-12-19
 
 Este documento consolida as decisões técnicas da Fase 0, eliminando incertezas antes do desenho detalhado (`data-model.md`, `contracts/` e `plan.md`).

@@ -147,7 +147,9 @@ pytest
 
 ## 📚 Documentação e Experimentos
 
-Os registros de experimentos de limites dos modelos (variação estocástica, alucinação por ausência de contexto, injeção de contexto) estão documentados em [`docs/`](docs/), e as decisões arquiteturais do projeto em [`docs/adr/`](docs/adr/).
+- **Especificações e Planos (SDD):** índice navegável por ciclo/feature em [`specs/README.md`](specs/README.md).
+- **Decisões Arquiteturais (ADRs):** histórico de decisões em [`docs/adr/`](docs/adr/).
+- **Experimentos e Histórico:** registros de experimentos em [`docs/`](docs/) e histórico contínuo em [`docs/historico-interacoes.md`](docs/historico-interacoes.md).
 
 ---
 

@@ -1,5 +1,7 @@
 # Quickstart & Validation Guide: AccountingAgent 0.4 (Ciclo 1)
 
+> **Sobre este documento:** Roteiro prático para configurar variáveis de ambiente (`.env`), executar o agente com LLM real e rodar a suíte de validação (`pytest`).
+
 **Feature**: `001-cycle1-planning-execution` | **Date**: 2026-12-19
 
 Guia de validação ponta a ponta para comprovar que o workflow agentic atende a todos os requisitos da [spec.md](./spec.md) e do desafio do Ciclo 1.

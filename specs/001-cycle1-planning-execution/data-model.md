@@ -1,5 +1,7 @@
 # Data Model: Workflow Agentic de Planejamento e Execução (Ciclo 1 — AccountingAgent 0.4)
 
+> **Sobre este documento:** Define as entidades de domínio, seus campos, restrições de validação determinística (partidas dobradas) e o diagrama de transições de estado do *agent loop*, servindo de contrato estrutural para os modelos em `src/accounting_agent/skills/models.py`.
+
 **Feature**: `001-cycle1-planning-execution` | **Date**: 2026-12-19
 
 Todas as entidades abaixo são modeladas com **Pydantic v2** e valores monetários com `Decimal` (precisão de 2 casas decimais), garantindo tipagem forte, serialização limpa para JSON/Markdown e validação determinística.

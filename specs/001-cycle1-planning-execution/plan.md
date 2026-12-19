@@ -1,5 +1,7 @@
 # Implementation Plan: Workflow Agentic de Planejamento e Execução (Ciclo 1 — AccountingAgent 0.4)
 
+> **Sobre este documento:** O *Plan* (`plan.md`) traduz os requisitos da [`spec.md`](./spec.md) em arquitetura técnica executável — definindo stack, integração com OpenRouter, estrutura em `src/accounting_agent/`, *agent loop* e validação determinística — em conformidade com a [`constitution.md`](../../.specify/memory/constitution.md) e os ADRs em [`docs/adr/`](../../docs/adr/README.md).
+
 **Branch**: `001-cycle1-planning-execution` | **Date**: 2026-12-19 | **Spec**: [spec.md](./spec.md)
 
 **Note**: This plan was generated via `/speckit-plan` following `.specify/memory/constitution.md` (`v1.1.0`) and ADR governance in `docs/adr/`.
@@ -43,7 +45,7 @@ Implementar o primeiro workflow agentic completo do **AccountingAgent 0.4** (Cic
 | **II. Human-in-the-Loop (HITL) & Auditabilidade (NON-NEGOTIABLE)** | PASS — saída estruturada com débito, crédito, valor, histórico, justificativa e logs auditáveis de plano, ferramentas e resultado. | PASS — `ExecutionRecorder` gera saída estruturada no terminal + arquivo Markdown em `output/evidencias/` com sanitização de segredos. |
 | **III. Fluxo de Maturidade em 6 Etapas & Modularidade** | PASS — responsabilidades distribuídas em `src/accounting_agent/{llm,agents,tools,skills,config.py}`. | PASS — estrutura concreta abaixo respeita integralmente todos os pacotes definidos na constituição. |
 | **IV. Qualidade, Testes, Execução Real & Engenharia de Repositório** | PASS — Python 3.11+, `pyproject.toml`, LangChain + OpenRouter real, `pytest`, `.env` no `.gitignore`, `.env.example`, `README.md`, licença MIT, tag `v0.4`. | PASS — nenhum mockup ou resposta fixa em `src/`; testes reais `@pytest.mark.live` complementam a suíte determinística `pytest`. |
-| **V. Governança por ADRs (`docs/adr/`)** | PASS — `docs/adr/` consultado antes do planejamento (`ADR-0001` vigente e respeitado: Python enxuto sem Node.js). | PASS — plano validado contra `ADR-0001` e novas decisões arquiteturais registradas como `ADR-0002` (OpenRouter + LangChain) e `ADR-0003` (persistência JSON do plano de contas e lançamentos). |
+| **V. Governança por ADRs (`docs/adr/`)** | PASS — [`docs/adr/`](../../docs/adr/README.md) consultado antes do planejamento ([ADR-0001](../../docs/adr/0001-uso-de-adrs-e-spec-driven-development.md) vigente e respeitado). | PASS — plano validado contra [ADR-0001](../../docs/adr/0001-uso-de-adrs-e-spec-driven-development.md); decisões e alternativas descartadas registradas em [ADR-0002](../../docs/adr/0002-adocao-openrouter-via-langchain-openai.md) e [ADR-0003](../../docs/adr/0003-persistencia-json-plano-de-contas-e-lancamentos.md). |
 | **VI. Planejamento Explícito, Agent Loop Resiliente & Function Calling (NON-NEGOTIABLE)** | PASS — plano ordenado antes de agir registrado em log, loop controlado (`max_iterations=8`), política de falhas (`Q2`) e plano de contas fora do prompt. | PASS — `planner.py` + `loop.py` implementam explicitamente o ciclo, critério de parada, contadores de retry e *function calling* via `bind_tools()`. |
 
 **Resultado dos Gates:** **APROVADO (0 violações)** tanto pré-design quanto pós-design.
