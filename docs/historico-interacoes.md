@@ -167,3 +167,20 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Adicionados callouts didáticos em `plan.md`, `research.md`, `data-model.md`, `contracts/tools-and-cli.md` e `quickstart.md`, além de links relativos no `plan.md` para `ADR-0001`, `ADR-0002` e `ADR-0003`.
   - Criado índice de navegação `specs/README.md` e linkado na seção `📚 Documentação e Experimentos` do `README.md`.
   - Registrado commit na branch `001-cycle1-planning-execution` e criada tag anotada `v0.4-plan` enviada ao GitHub.
+- **Commit / Tag:** `a89df3e` / `v0.4-plan` — `docs: adiciona callouts didáticos no plano do Ciclo 1 e índice specs/README.md`.
+
+### Geração da lista de tarefas (`/speckit-tasks`)
+- **Pedido:** gerar `specs/001-cycle1-planning-execution/tasks.md` completo, ordenado por dependências, com tarefas atômicas, caminhos exatos, critérios objetivos, marcações `[P]` e destaque das dependências de execução real no OpenRouter.
+- **Ações:**
+  - Gerado `specs/001-cycle1-planning-execution/tasks.md` com **28 tarefas (`T001`–`T028`)** em 7 fases (Setup, Fundacional/Dados+Tools+OpenRouter, US1 MVP Operação A, US3 Resiliência, US2 Generalização B/C, US4 Evidências e Documentação/Entrega `v0.4`), 11 tarefas paralelizáveis (`[P]`) e 3 tarefas `[LIVE-LLM]` dependentes de execução real no OpenRouter.
+  - Atualizado `specs/README.md` com link direto para `tasks.md`.
+
+### Auditoria cruzada (`/speckit-analyze`) e aplicação dos ajustes C1, G1, I1 e I2
+- **Pedido:** auditar consistência entre `constitution.md` (v1.1.0), `spec.md`, `plan.md`, `tasks.md` e `docs/adr/`, e aplicar os 4 ajustes pontuais identificados (`C1`, `G1`, `I1`, `I2`) sem iniciar `/speckit-implement`.
+- **Ações:**
+  - Auditoria concluída com `0 CRITICAL`, `0 HIGH`, `1 MEDIUM` (`C1`) e `3 LOW` (`G1`, `I1`, `I2`), 100% de cobertura de requisitos e 100% de citações de campos restritos de `data-model.md`.
+  - **C1:** explicitado em `spec.md` (`Assumptions`) e `plan.md` (`Constitution Check`) que escore de confiança e checkpoints interativos HITL entram nas Etapas 4–5 do roadmap, mantendo auditabilidade completa no Ciclo 1.
+  - **G1:** adicionada verificação de duração `< 30s` (`SC-005`) em `T019` e `T022` de `tasks.md`.
+  - **I1:** adicionado `tests/unit/test_accounting_tools.py` em `plan.md` e `T013` de `tasks.md`.
+  - **I2:** incluída atualização da árvore `📁 Estrutura do Repositório` no critério de conclusão de `T025` em `tasks.md`.
+  - Revalidação via `/speckit-analyze` aprovada com `0` achados (`0 CRITICAL`, `0 HIGH`, `0 MEDIUM`, `0 LOW`), commit realizado e tag anotada `v0.4-tasks` enviada ao GitHub.

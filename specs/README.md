@@ -6,7 +6,7 @@
 
 | Feature / Ciclo | Tag Alvo | Tag de Marco | Status | Artefatos |
 | :--- | :---: | :---: | :---: | :--- |
-| `001-cycle1-planning-execution` (Ciclo 1 — AccountingAgent 0.4) | `v0.4` | `v0.4-plan` | Planejado | [spec.md](001-cycle1-planning-execution/spec.md) · [plan.md](001-cycle1-planning-execution/plan.md) · [research.md](001-cycle1-planning-execution/research.md) · [data-model.md](001-cycle1-planning-execution/data-model.md) · [contracts](001-cycle1-planning-execution/contracts/tools-and-cli.md) · [quickstart.md](001-cycle1-planning-execution/quickstart.md) · `tasks.md` *(próximo passo)* |
+| `001-cycle1-planning-execution` (Ciclo 1 — AccountingAgent 0.4) | `v0.4` | `v0.4-tasks` | Auditado — pronto para implementação | [spec.md](001-cycle1-planning-execution/spec.md) · [plan.md](001-cycle1-planning-execution/plan.md) · [research.md](001-cycle1-planning-execution/research.md) · [data-model.md](001-cycle1-planning-execution/data-model.md) · [contracts](001-cycle1-planning-execution/contracts/tools-and-cli.md) · [quickstart.md](001-cycle1-planning-execution/quickstart.md) · [tasks.md](001-cycle1-planning-execution/tasks.md) |
 
 ## Papel de Cada Artefato
 

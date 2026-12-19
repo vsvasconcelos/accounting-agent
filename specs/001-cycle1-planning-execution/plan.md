@@ -42,7 +42,7 @@ Implementar o primeiro workflow agentic completo do **AccountingAgent 0.4** (Cic
 | Princípio | Verificação Pré-Design | Verificação Pós-Design |
 | :--- | :---: | :---: |
 | **I. Arquitetura Neuro-Simbólica, Partidas Dobradas & Harness-First** | PASS — validação contábil (débitos == créditos, contas existentes, valor > 0, débito != crédito) planejada em funções determinísticas puras (`Decimal`). | PASS — isolada em `skills/double_entry.py` e compartilhada com `tools/accounting_tools.py` sobre a mesma fonte `data/plano_de_contas.json`. |
-| **II. Human-in-the-Loop (HITL) & Auditabilidade (NON-NEGOTIABLE)** | PASS — saída estruturada com débito, crédito, valor, histórico, justificativa e logs auditáveis de plano, ferramentas e resultado. | PASS — `ExecutionRecorder` gera saída estruturada no terminal + arquivo Markdown em `output/evidencias/` com sanitização de segredos. |
+| **II. Human-in-the-Loop (HITL) & Auditabilidade (NON-NEGOTIABLE)** | PASS — saída estruturada com débito, crédito, valor, histórico, justificativa e logs auditáveis de plano, ferramentas e resultado (escore de confiança e aprovação interativa HITL previstos nas Etapas 4–5 do roadmap, conforme `spec.md`). | PASS — `ExecutionRecorder` gera saída estruturada no terminal + arquivo Markdown em `output/evidencias/` com sanitização de segredos e trilha completa de auditoria. |
 | **III. Fluxo de Maturidade em 6 Etapas & Modularidade** | PASS — responsabilidades distribuídas em `src/accounting_agent/{llm,agents,tools,skills,config.py}`. | PASS — estrutura concreta abaixo respeita integralmente todos os pacotes definidos na constituição. |
 | **IV. Qualidade, Testes, Execução Real & Engenharia de Repositório** | PASS — Python 3.11+, `pyproject.toml`, LangChain + OpenRouter real, `pytest`, `.env` no `.gitignore`, `.env.example`, `README.md`, licença MIT, tag `v0.4`. | PASS — nenhum mockup ou resposta fixa em `src/`; testes reais `@pytest.mark.live` complementam a suíte determinística `pytest`. |
 | **V. Governança por ADRs (`docs/adr/`)** | PASS — [`docs/adr/`](../../docs/adr/README.md) consultado antes do planejamento ([ADR-0001](../../docs/adr/0001-uso-de-adrs-e-spec-driven-development.md) vigente e respeitado). | PASS — plano validado contra [ADR-0001](../../docs/adr/0001-uso-de-adrs-e-spec-driven-development.md); decisões e alternativas descartadas registradas em [ADR-0002](../../docs/adr/0002-adocao-openrouter-via-langchain-openai.md) e [ADR-0003](../../docs/adr/0003-persistencia-json-plano-de-contas-e-lancamentos.md). |
@@ -116,6 +116,7 @@ accounting-agent/
     │   ├── test_chart_of_accounts.py
     │   ├── test_double_entry.py
     │   ├── test_ledger.py
+    │   ├── test_accounting_tools.py
     │   └── test_evidence.py
     └── integration/
         ├── test_agent_loop_resilience.py  # Loop, retries (validação/técnico), limite de iterações
