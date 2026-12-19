@@ -246,3 +246,8 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Executada validação final (`pytest -v` 29/29 offline + `git check-ignore` + conferência `quickstart.md`).
   - Tarefas `T025`–`T028` marcadas `[X]` em `specs/001-cycle1-planning-execution/tasks.md` (**28/28 concluídas**).
   - Preparado commit da Phase 7, merge *fast-forward* local na `main` e tag anotada local `v0.4` (aguardando confirmação final do usuário para `push` de `main` e `v0.4`).
+- **Commit / Tag:** `b4a69a7` / `v0.4` — publicados no GitHub (`main`, `001-cycle1-planning-execution` e tag anotada `v0.4`).
+
+### Redação do relatório final do Ciclo 1 (`docs/desafio_1/relatorio_final.md`)
+- **Pedido:** redigir `relatorio_final.md` seguindo o roteiro oficial do Desafio do Ciclo 1.
+- **Ações:** criado `docs/desafio_1/relatorio_final.md` cobrindo todas as 7 seções do `docs/desafio_1/desafio_ciclo_1.pdf` com evidências reais coletadas em `output/evidencias/` (Operações A, B, C e entrada incompleta), dados exatos da tag `v0.4` (`b4a69a7`) e autoavaliação honesta de limitações e aprendizados de *Harness*.
