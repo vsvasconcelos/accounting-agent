@@ -184,3 +184,12 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - **I1:** adicionado `tests/unit/test_accounting_tools.py` em `plan.md` e `T013` de `tasks.md`.
   - **I2:** incluída atualização da árvore `📁 Estrutura do Repositório` no critério de conclusão de `T025` em `tasks.md`.
   - Revalidação via `/speckit-analyze` aprovada com `0` achados (`0 CRITICAL`, `0 HIGH`, `0 MEDIUM`, `0 LOW`), commit realizado e tag anotada `v0.4-tasks` enviada ao GitHub.
+- **Commit / Tag:** `4fcae88` / `v0.4-tasks` — `docs: adiciona tasks.md do Ciclo 1, aplica ajustes C1/G1/I1/I2 e atualiza índice`.
+
+### Implementação incremental (`/speckit-implement`) — Phase 1: Setup do Projeto (`T001`–`T004`)
+- **Pedido:** executar `/speckit-implement` de forma incremental fase a fase com pausa para conferência de diff e testes a cada marco, começando pela Phase 1.
+- **Ações:**
+  - Configurado `pyproject.toml` (`version = "0.4.0"`, Python `>=3.11`, `langchain-core`, `langchain-openai`, `pydantic`, `pydantic-settings`, `python-dotenv`, `pytest`, entrypoint `accounting-agent`, sem `openworker-harness-sdk`).
+  - Criados `.env.example` (9 variáveis documentadas sem segredos), `.gitignore` (ignorando `.env`, `output/`, `.venv/`, caches e `*:Zone.Identifier`), `tests/unit/__init__.py` e `tests/integration/__init__.py`.
+  - Criado `.venv` e validado `pip install -e ".[dev]"`, importação dos pacotes de `src/accounting_agent/`, `git check-ignore` para `.env` e `output/lancamentos.json`, e licença MIT em `LICENSE`.
+  - Tarefas `T001`–`T004` marcadas como `[X]` em `specs/001-cycle1-planning-execution/tasks.md`.

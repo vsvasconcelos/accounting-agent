@@ -1,0 +1,29 @@
+# Segredos e variáveis de ambiente locais
+.env
+.env.*
+!.env.example
+
+# Saídas e evidências geradas em tempo de execução
+output/
+
+# Ambientes virtuais e caches Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Artefatos de sistema operacional / editor
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+*.swp
+*.tmp
