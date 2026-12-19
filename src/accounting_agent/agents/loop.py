@@ -179,6 +179,13 @@ def run_accounting_agent(
                 trace.chamadas_ferramentas.append(record)
                 rec.log_tool_call(record)
                 messages.append(ToolMessage(content=err_payload, tool_call_id=tool_call_id))
+                validation_errors_count += 1
+                if validation_errors_count > MAX_VALIDATION_CORRECTIONS:
+                    return _finalize(
+                        "erro_validacao",
+                        f"Ferramenta desconhecida '{tool_name}' após {MAX_VALIDATION_CORRECTIONS} "
+                        "tentativas de correção.",
+                    )
                 continue
 
             # Execução com política de 1 retentativa para falha técnica (Q2)

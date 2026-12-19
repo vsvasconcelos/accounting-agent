@@ -211,3 +211,12 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Criado `tests/integration/test_live_operations.py` (`@pytest.mark.live` para Operação A obrigatória).
   - Validados `accounting-agent --help`, `python -m accounting_agent --help` e `pytest` offline (`19 passed, 1 deselected`).
   - `T014`–`T018` marcadas `[X]` em `tasks.md`; `T019` executada ao vivo contra OpenRouter (`nvidia/nemotron-3.5-super-vl:free`) e **aprovada em 24.40s (`2/8` iterações)** — Débito `4.1.2`, Crédito `1.1.2`, `R$ 2.500,00`, plano explícito pré-execução e 2 tools chamadas via *function calling*; `T019` marcada `[X]` em `tasks.md`.
+- **Commit:** `9cc10ed` — `feat: conclui Phase 3 (US1 MVP — prompts, evidence, planner, agent loop, CLI e Operação A live)`.
+
+### Implementação incremental (`/speckit-implement`) — Phase 4: Resiliência do Agent Loop (`T020`–`T021`)
+- **Pedido:** commitar a Phase 3 e avançar para a Phase 4 (`T020`–`T021` — testes determinísticos de resiliência do agent loop, retries e limite de iterações), pausando ao final para revisão.
+- **Ações:**
+  - Refinado guardrail de ferramenta desconhecida em `src/accounting_agent/agents/loop.py` para respeitar `MAX_VALIDATION_CORRECTIONS=2`.
+  - Criada suíte determinística `tests/integration/test_agent_loop_resilience.py` cobrindo 7 cenários: recuperação de erro de validação, encerramento após 2 tentativas de correção, recuperação de falha técnica na 1ª retentativa, encerramento após falha técnica persistente, estouro de `max_iterations`, entrada vazia e verificação de zero plano de contas embutido nos prompts / encerramento limpo em dados faltantes.
+  - Executado `.venv/bin/pytest -v`: **26 passed, 1 deselected in 0.49s**.
+  - Tarefas `T020`–`T021` marcadas `[X]` em `specs/001-cycle1-planning-execution/tasks.md`.
