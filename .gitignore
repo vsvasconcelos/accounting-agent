@@ -6,6 +6,9 @@
 # Saídas e evidências geradas em tempo de execução
 output/
 
+# Artefatos temporários do Archify (candidate.json e receipts de validação)
+.archify/
+
 # Ambientes virtuais e caches Python
 .venv/
 venv/

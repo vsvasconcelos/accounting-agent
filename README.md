@@ -75,6 +75,24 @@ Conforme registrado no [**ADR-0001**](docs/adr/0001-uso-de-adrs-e-spec-driven-de
 
 ---
 
+## 🏗️ Arquitetura Visual (`v0.4`)
+
+Os diagramas abaixo são rastreados diretamente no código-fonte de `src/accounting_agent/` (gerados sob demanda com [Archify](https://github.com/tt-a1i/archify) fora das dependências do `pyproject.toml`). Enquanto [`docs/adr/`](docs/adr/) preserva o *porquê* das decisões arquiteturais, estes diagramas mostram o *como* vigente do marco `v0.4`.
+
+### Arquitetura em Camadas (`v0.4`)
+
+[![Arquitetura em Camadas — AccountingAgent v0.4](assets/v0.4-arquitetura.svg)](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-arquitetura.html)
+
+*Clique na imagem para explorar a versão interativa ([HTML standalone](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-arquitetura.html)) com referências ao código e navegação para o Agent Loop.*
+
+### Fluxo do Agent Loop (`v0.4`)
+
+[![Fluxo do Agent Loop — AccountingAgent v0.4](assets/v0.4-agent-loop.svg)](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-agent-loop.html)
+
+*Clique na imagem para explorar a versão interativa ([HTML standalone](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-agent-loop.html)) mostrando planejamento explícito, function calling, retries diferenciados (`2x` validação / `1x` técnico) e limite de `8` iterações.*
+
+---
+
 ## 📁 Estrutura do Repositório
 
 ```text
@@ -104,7 +122,8 @@ accounting-agent/
 │   └── integration/            # Testes de resiliência do loop + testes live (`@pytest.mark.live`)
 ├── specs/                      # Especificações, planos e tarefas gerados pelo Spec Kit
 └── docs/                       # Documentação técnica, histórico, referências e experimentos
-    └── adr/                    # Architectural Decision Records (MADR)
+    ├── adr/                    # Architectural Decision Records (MADR)
+    └── arquitetura/            # Diagramas HTML interativos (GitHub Pages) por marco (v0.4, ...)
 ```
 
 ---

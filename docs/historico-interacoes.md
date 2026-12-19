@@ -251,3 +251,14 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
 ### Redação do relatório final do Ciclo 1 (`docs/desafio_1/relatorio_final.md`)
 - **Pedido:** redigir `relatorio_final.md` seguindo o roteiro oficial do Desafio do Ciclo 1.
 - **Ações:** criado `docs/desafio_1/relatorio_final.md` cobrindo todas as 7 seções do `docs/desafio_1/desafio_ciclo_1.pdf` com evidências reais coletadas em `output/evidencias/` (Operações A, B, C e entrada incompleta), dados exatos da tag `v0.4` (`b4a69a7`) e autoavaliação honesta de limitações e aprendizados de *Harness*.
+- **Commit:** `ca78fc0` — `docs: adiciona relatório final do Desafio do Ciclo 1 (relatorio_final.md)`.
+
+### Diagramas visuais da `v0.4` com Archify (Abordagem 1 — fora do `pyproject.toml`)
+- **Pedido:** adicionar `.archify/` ao `.gitignore`, gerar os diagramas `architecture` e `workflow` (Agent Loop) rastreados no código real de `src/accounting_agent/` em `docs/arquitetura/` (HTML standalone) e `assets/` (SVG estático), embutir no `README.md` e `docs/desafio_1/relatorio_final.md`, preservando `src/`, `pyproject.toml`, `docs/adr/` e a tag `v0.4`, e pausar antes de qualquer commit/push.
+- **Ações:**
+  - Adicionado `.archify/` ao `.gitignore` (temporários e receipts do Archify mantidos fora do Git).
+  - Gerados e validados (`validate`, `deliver`, `check`, `browser-check` aprovados com `0` diagnósticos):
+    - `docs/arquitetura/v0.4-arquitetura.html` + `assets/v0.4-arquitetura.svg` (`13/13` referências verificadas no commit `ca78fc0`, com drilldown para o Agent Loop).
+    - `docs/arquitetura/v0.4-agent-loop.html` + `assets/v0.4-agent-loop.svg` (`12/12` referências verificadas no commit `ca78fc0`, com `parentHref` de retorno).
+  - Embutidos os SVGs clicáveis (apontando para os HTMLs no GitHub Pages) em `README.md` e `docs/desafio_1/relatorio_final.md`, sem alterar `src/`, `pyproject.toml`, `docs/adr/` ou a tag `v0.4`.
+  - Commit e `push` das alterações documentais e dos diagramas realizados na `main` (preservando `src/`, `pyproject.toml`, `docs/adr/` e a tag `v0.4` em `b4a69a7`).

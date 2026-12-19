@@ -75,6 +75,11 @@ Definidas em [`src/accounting_agent/tools/accounting_tools.py`](../../src/accoun
 - **Limite máximo de iterações:** padrão configurável de **`8` iterações** (`AGENT_MAX_ITERATIONS=8` ou flag `--max-iterations` na CLI).
 - **Critério de encerramento:** o loop encerra imediatamente quando `registrar_lancamento_contabil` retorna `status == "registrado"`, ou antecipadamente em caso de falha técnica persistente, esgotamento das 2 correções de validação, entrada insuficiente ou atingimento do limite de `8` iterações.
 
+### Diagramas Visuais da Arquitetura e do Agent Loop (`v0.4`)
+
+- **Arquitetura em Camadas:** [![Arquitetura v0.4](../../assets/v0.4-arquitetura.svg)](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-arquitetura.html) *(versão interativa: [`docs/arquitetura/v0.4-arquitetura.html`](../arquitetura/v0.4-arquitetura.html))*
+- **Fluxo do Agent Loop:** [![Agent Loop v0.4](../../assets/v0.4-agent-loop.svg)](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-agent-loop.html) *(versão interativa: [`docs/arquitetura/v0.4-agent-loop.html`](../arquitetura/v0.4-agent-loop.html))*
+
 ---
 
 ## 5. Resultado
