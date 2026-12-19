@@ -202,3 +202,12 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Implementados `src/accounting_agent/config.py`, `src/accounting_agent/skills/models.py`, `chart_of_accounts.py`, `double_entry.py`, `ledger.py`, `src/accounting_agent/tools/accounting_tools.py` (`consultar_plano_de_contas` e `registrar_lancamento_contabil`) e `src/accounting_agent/llm/openrouter.py` (`ChatOpenAI` real apontando para OpenRouter, sem mockups).
   - Criados 5 arquivos de testes unitários em `tests/unit/` (`test_config.py`, `test_chart_of_accounts.py`, `test_double_entry.py`, `test_ledger.py`, `test_accounting_tools.py`) — **19/19 testes passando** em `0.48s` (Python 3.14.6, zero warnings).
   - Tarefas `T005`–`T013` marcadas como `[X]` em `specs/001-cycle1-planning-execution/tasks.md`.
+- **Commit:** `0bb69ec` — `feat: conclui Phase 2 (plano de contas JSON, partidas dobradas, tools LangChain, OpenRouter e 19 testes)` (incluindo neutralização dos exemplos no schema de `accounting_tools.py`).
+
+### Implementação incremental (`/speckit-implement`) — Phase 3: US1 MVP (`T014`–`T019`)
+- **Pedido:** neutralizar exemplos de contas em `accounting_tools.py`, commitar Phase 2 e iniciar Phase 3 (`T014`–`T019` — prompts, evidence recorder, planner, agent loop, CLI e teste live Operação A), pausando para revisão ao final da fase.
+- **Ações:**
+  - Implementados `src/accounting_agent/agents/prompts.py` (sem plano de contas embutido), `evidence.py` (`ExecutionRecorder` terminal + Markdown + sanitização de segredos), `planner.py` (`with_structured_output(ExecutionPlan)`), `loop.py` (agent loop controlado com critério de encerramento, limite padrão de 8 iterações e política de retries), `cli.py` e `__main__.py`.
+  - Criado `tests/integration/test_live_operations.py` (`@pytest.mark.live` para Operação A obrigatória).
+  - Validados `accounting-agent --help`, `python -m accounting_agent --help` e `pytest` offline (`19 passed, 1 deselected`).
+  - `T014`–`T018` marcadas `[X]` em `tasks.md`; `T019` executada ao vivo contra OpenRouter (`nvidia/nemotron-3.5-super-vl:free`) e **aprovada em 24.40s (`2/8` iterações)** — Débito `4.1.2`, Crédito `1.1.2`, `R$ 2.500,00`, plano explícito pré-execução e 2 tools chamadas via *function calling*; `T019` marcada `[X]` em `tasks.md`.
