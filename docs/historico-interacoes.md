@@ -228,3 +228,12 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Adicionados testes `@pytest.mark.live` para **Operação B** e **Operação C** em `tests/integration/test_live_operations.py`.
   - Executado `.venv/bin/pytest -m live -k "operacao_b or operacao_c" -s -v` contra OpenRouter (`nvidia/nemotron-3.5-super-vl:free`): **2 passed in 41.92s** (Operação B: Débito `4.1.1`, Crédito `1.1.1`, `R$ 480,00`, `3/8` iterações; Operação C: Débito `1.1.2`, Crédito `1.1.3`, `R$ 1.200,00`, `2/8` iterações; ambas `< 30s` e sem regras fixas em `src/`).
   - Tarefa `T022` marcada `[X]` em `specs/001-cycle1-planning-execution/tasks.md`.
+- **Commit:** `da6c7af` — `test: conclui Phase 5 (US2 — generalização real Operações B e C no OpenRouter)`.
+
+### Implementação incremental (`/speckit-implement`) — Phase 6: Evidências Auditáveis e Coleta Real (`T023`–`T024`)
+- **Pedido:** commitar a Phase 5 e executar a Phase 6 (`T023`–`T024` — testes de evidência/sanitização e coleta real via CLI em `output/evidencias/`), pausando antes da Phase 7.
+- **Ações:**
+  - Criado `tests/unit/test_evidence.py` validando ordem cronológica (terminal + Markdown), renderização de falhas e sanitização de segredos (`OPENROUTER_API_KEY` e padrão `sk-or-...` → `[REDACTED]`) — **29/29 testes offline passando**.
+  - Durante a coleta real via CLI, identificado caso real de *Harness* em que o modelo enviou `{"filtro": "none"}` para `consultar_plano_de_contas`; endurecido `ChartOfAccountsRepository.list_accounts()` em `src/accounting_agent/skills/chart_of_accounts.py` (tratando `"none"`, `"null"`, `"*"`, `"all"`, `"todas"`, `"todos"` como busca completa) e coberto em `tests/unit/test_chart_of_accounts.py`.
+  - Coletadas 4 evidências reais em `output/evidencias/` via `.venv/bin/accounting-agent` (Operações A, B, C com `exit code 0` e entrada sem valor com `exit code 1` sem inventar lançamento), `3` lançamentos válidos em `output/lancamentos.json` e `0` segredos vazados.
+  - Tarefas `T023`–`T024` marcadas `[X]` em `specs/001-cycle1-planning-execution/tasks.md`.

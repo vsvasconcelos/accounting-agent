@@ -35,6 +35,9 @@ def test_filter_accounts_by_name_group_and_accents() -> None:
     assert aluguel.nome == "Despesa com aluguel"
     assert repo.get_by_code("9.9.9") is None
 
+    for wildcard in ("none", "NULL", "*", "all", "todas", "todos"):
+        assert len(repo.list_accounts(filtro=wildcard)) == 7
+
 
 def test_missing_or_corrupted_chart_raises_error(tmp_path: Path) -> None:
     missing = ChartOfAccountsRepository(tmp_path / "inexistente.json")

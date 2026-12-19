@@ -71,6 +71,8 @@ class ChartOfAccountsRepository:
             return accounts
 
         term = _normalize(filtro)
+        if term in {"none", "null", "*", "all", "todas", "todos"}:
+            return accounts
         return [
             acc
             for acc in accounts
