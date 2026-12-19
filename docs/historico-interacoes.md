@@ -262,3 +262,8 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
     - `docs/arquitetura/v0.4-agent-loop.html` + `assets/v0.4-agent-loop.svg` (`12/12` referências verificadas no commit `ca78fc0`, com `parentHref` de retorno).
   - Embutidos os SVGs clicáveis (apontando para os HTMLs no GitHub Pages) em `README.md` e `docs/desafio_1/relatorio_final.md`, sem alterar `src/`, `pyproject.toml`, `docs/adr/` ou a tag `v0.4`.
   - Commit e `push` das alterações documentais e dos diagramas realizados na `main` (preservando `src/`, `pyproject.toml`, `docs/adr/` e a tag `v0.4` em `b4a69a7`).
+- **Commit:** `3dc265e` — `docs: adiciona diagramas visuais da v0.4 (Archify) em assets/ e docs/arquitetura/ e ignora .archify/`.
+
+### Atualização do mapa mental — Aula 3
+- **Pedido:** commitar atualização do mapa mental (`index.html` e `assets/mapamental.png`) com a Aula 3, mantendo a tag `v0.4` intacta.
+- **Ações:** commit e `push` na `main` de `index.html`, `assets/mapamental.png` e `docs/historico-interacoes.md`, preservando a tag `v0.4` em `b4a69a7`.
