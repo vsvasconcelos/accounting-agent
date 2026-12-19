@@ -142,3 +142,15 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - **Q3 (Limite de iterações):** padrão configurável de **8 iterações**, contando cada ciclo de chamada ao modelo / execução de ferramenta.
   - **Q4 (Evidências):** saída formatada no terminal + salvamento automático de arquivo de evidência legível por execução em pasta local de logs/evidências (sem expor segredos).
   - Checklist `specs/001-cycle1-planning-execution/checklists/requirements.md` revalidado (`16/16` itens aprovados, sem regressões).
+- **Commit:** `588e90a` — `docs: registra clarificações Q2-Q4 na spec do Ciclo 1 e atualiza histórico`.
+
+---
+
+## 2026-12-19
+
+### Plano técnico do Ciclo 1 (`/speckit-plan`) e novos ADRs (`ADR-0002`, `ADR-0003`)
+- **Pedido:** consultar `docs/adr/` antes e depois do planejamento, gerar o plano técnico completo do `AccountingAgent 0.4` (Python 3.11+, LangChain + OpenRouter via `ChatOpenAI`, harness enxuto em Python sem OpenWorker SDK, plano de contas em JSON fora do prompt, agent loop com retries/limite de iterações, evidências e testes `pytest`) e registrar os novos ADRs via skill `adr`.
+- **Ações:**
+  - Consultado `docs/adr/` antes do plano (`ADR-0001` vigente) e validado o plano pós-design (100% conforme `constitution.md` v1.1.0 e `ADR-0001`, zero violações).
+  - Gerados artefatos de Fase 0 e Fase 1 em `specs/001-cycle1-planning-execution/`: `plan.md`, `research.md`, `data-model.md`, `contracts/tools-and-cli.md` e `quickstart.md`.
+  - Registrados `docs/adr/0002-adocao-openrouter-via-langchain-openai.md` e `docs/adr/0003-persistencia-json-plano-de-contas-e-lancamentos.md`, com índice atualizado em `docs/adr/README.md`.

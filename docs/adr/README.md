@@ -23,3 +23,5 @@ Este diretório armazena os **Architectural Decision Records (ADRs)** do projeto
 | ID | Título | Status | Data |
 | :--- | :--- | :---: | :---: |
 | [ADR-0001](0001-uso-de-adrs-e-spec-driven-development.md) | Adoção de ADRs em Markdown (MADR) integrados ao GitHub Spec Kit | `Aceito` | 2026-11-30 |
+| [ADR-0002](0002-adocao-openrouter-via-langchain-openai.md) | Adoção do OpenRouter via LangChain (`ChatOpenAI`) e Harness Enxuto em Python | `Aceito` | 2026-12-19 |
+| [ADR-0003](0003-persistencia-json-plano-de-contas-e-lancamentos.md) | Persistência em JSON Local do Plano de Contas Simplificado e dos Lançamentos | `Aceito` | 2026-12-19 |
