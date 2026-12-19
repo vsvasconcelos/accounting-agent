@@ -154,3 +154,8 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Consultado `docs/adr/` antes do plano (`ADR-0001` vigente) e validado o plano pós-design (100% conforme `constitution.md` v1.1.0 e `ADR-0001`, zero violações).
   - Gerados artefatos de Fase 0 e Fase 1 em `specs/001-cycle1-planning-execution/`: `plan.md`, `research.md`, `data-model.md`, `contracts/tools-and-cli.md` e `quickstart.md`.
   - Registrados `docs/adr/0002-adocao-openrouter-via-langchain-openai.md` e `docs/adr/0003-persistencia-json-plano-de-contas-e-lancamentos.md`, com índice atualizado em `docs/adr/README.md`.
+- **Commit:** `4bd9cb3` — `docs: adiciona plano técnico do Ciclo 1 (plan, research, data-model, contracts, quickstart) e ADRs 0002-0003`.
+
+### Commit da pasta `docs/referencias/`
+- **Pedido:** commitar e enviar `docs/referencias/` na branch `001-cycle1-planning-execution`.
+- **Ações:** adicionado `docs/referencias/turn ideas into AI agents.md` e enviado para `origin/001-cycle1-planning-execution`.
