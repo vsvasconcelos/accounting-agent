@@ -193,3 +193,12 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Criados `.env.example` (9 variáveis documentadas sem segredos), `.gitignore` (ignorando `.env`, `output/`, `.venv/`, caches e `*:Zone.Identifier`), `tests/unit/__init__.py` e `tests/integration/__init__.py`.
   - Criado `.venv` e validado `pip install -e ".[dev]"`, importação dos pacotes de `src/accounting_agent/`, `git check-ignore` para `.env` e `output/lancamentos.json`, e licença MIT em `LICENSE`.
   - Tarefas `T001`–`T004` marcadas como `[X]` em `specs/001-cycle1-planning-execution/tasks.md`.
+- **Commit:** `0161990` — `chore: conclui Phase 1 (setup Python 3.11+, pyproject.toml, .env.example e .gitignore)`.
+
+### Implementação incremental (`/speckit-implement`) — Phase 2: Fundação (`T005`–`T013`)
+- **Pedido:** commitar a Phase 1 e implementar a Phase 2 (`T005`–`T013` — dados, ferramentas determinísticas, OpenRouter e testes unitários), pausando para revisão ao final da fase.
+- **Ações:**
+  - Criado `data/plano_de_contas.json` (7 contas simplificadas do Ciclo 1 fora do prompt).
+  - Implementados `src/accounting_agent/config.py`, `src/accounting_agent/skills/models.py`, `chart_of_accounts.py`, `double_entry.py`, `ledger.py`, `src/accounting_agent/tools/accounting_tools.py` (`consultar_plano_de_contas` e `registrar_lancamento_contabil`) e `src/accounting_agent/llm/openrouter.py` (`ChatOpenAI` real apontando para OpenRouter, sem mockups).
+  - Criados 5 arquivos de testes unitários em `tests/unit/` (`test_config.py`, `test_chart_of_accounts.py`, `test_double_entry.py`, `test_ledger.py`, `test_accounting_tools.py`) — **19/19 testes passando** em `0.48s` (Python 3.14.6, zero warnings).
+  - Tarefas `T005`–`T013` marcadas como `[X]` em `specs/001-cycle1-planning-execution/tasks.md`.
