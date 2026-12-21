@@ -347,7 +347,10 @@ def test_no_chart_of_accounts_embedded_in_prompts_and_missing_data_stops_cleanly
     llm = _ScriptedLLM(
         responses=[
             AIMessage(
-                content="Não foi possível contabilizar: falta informar o valor monetário da operação."
+                content=(
+                    "Não foi possível contabilizar: falta informar o valor "
+                    "monetário da operação."
+                )
             )
         ]
     )

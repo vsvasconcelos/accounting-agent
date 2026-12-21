@@ -1,4 +1,10 @@
-"""Validação determinística pura de lançamentos contábeis em partidas dobradas."""
+"""Validação determinística pura de lançamentos contábeis em partidas dobradas.
+
+Responsabilidade: verificar regras aritméticas (``Decimal``) e cadastrais contra
+o plano de contas sem delegar checagens determinísticas ao LLM.
+Fronteira: não persiste lançamentos, não chama LLM e não formata JSON de tool.
+Referências: Princípio I, ADR-0003, FR-007, FR-008.
+"""
 
 from __future__ import annotations
 
@@ -18,14 +24,22 @@ def validate_double_entry(
 ) -> tuple[ValidationResult, Account | None, Account | None]:
     """Valida deterministicamente partidas dobradas e existência das contas no plano.
 
-    Regras verificadas (FR-008 / data-model.md):
-    1. valor_debito > 0 e valor_credito > 0;
-    2. valor_debito == valor_credito (Decimal exato);
-    3. conta_debito existe no plano de contas;
-    4. conta_credito existe no plano de contas;
-    5. conta_debito != conta_credito;
-    6. historico e justificativa preenchidos (não vazios).
+    Efeitos colaterais: consulta ``chart_repo`` (I/O em disco ao ler o JSON).
+
+    Args:
+        proposal: Proposta de lançamento com valores em ``Decimal`` (2 casas).
+        chart_repo: Repositório compartilhado do plano de contas (``ADR-0003``).
+
+    Returns:
+        Tupla ``(validation_result, debit_account, credit_account)``, onde as
+        contas são ``None`` caso o respectivo código não exista no plano.
+
+    Raises:
+        ChartOfAccountsError: Se houver falha técnica ao ler o arquivo do plano.
     """
+    # Por quê: acumulamos todas as violações sem short-circuit para que o agente
+    # receba o diagnóstico completo e possa corrigir múltiplos erros em 1 iteração.
+    # Invariante: toda comparação monetária usa Decimal (nunca float) — FR-008.
     erros: list[str] = []
 
     debit_code = proposal.conta_debito.strip()
@@ -78,6 +92,14 @@ def validate_proposal(
     proposal: AccountingEntryProposal,
     chart_repo: ChartOfAccountsRepository,
 ) -> ValidationResult:
-    """Atalho que retorna apenas o ValidationResult determinístico."""
+    """Atalho que retorna apenas o ``ValidationResult`` determinístico.
+
+    Args:
+        proposal: Proposta de lançamento em partidas dobradas.
+        chart_repo: Repositório do plano de contas vigente.
+
+    Returns:
+        ``ValidationResult`` com veredito binário e lista de erros encontrados.
+    """
     result, _, _ = validate_double_entry(proposal, chart_repo)
     return result

@@ -1,4 +1,10 @@
-"""Ferramentas LangChain (function calling) do AccountingAgent (Ciclo 1)."""
+"""Ferramentas LangChain (function calling) do AccountingAgent (Ciclo 1).
+
+Responsabilidade: expor consulta ao plano de contas e validação/registro de
+lançamentos com schemas Pydantic e retornos JSON estruturados para o LLM.
+Fronteira: não orquestra iterações do loop nem instancia o cliente OpenRouter.
+Referências: ADR-0002, ADR-0003, FR-003, FR-004, FR-008.
+"""
 
 from __future__ import annotations
 
@@ -32,6 +38,9 @@ class ConsultarPlanoInput(BaseModel):
 class RegistrarLancamentoInput(BaseModel):
     """Schema de entrada da ferramenta registrar_lancamento_contabil."""
 
+    # Por quê: os exemplos nos Field(description=...) usam valores neutros
+    # ('X.X.X' e 100.00) para não vazar códigos ou valores do gabarito no JSON
+    # Schema enviado ao LLM durante o function calling (FR-003).
     conta_debito: str = Field(
         ...,
         description="Código da conta debitada conforme o plano de contas (formato 'X.X.X').",
@@ -67,7 +76,19 @@ def create_accounting_tools(
     ledger_repo: LedgerRepository,
     operacao_original: str,
 ) -> list[BaseTool]:
-    """Cria as ferramentas LangChain vinculadas aos repositórios da execução."""
+    """Cria as ferramentas LangChain vinculadas aos repositórios da execução.
+
+    Efeitos colaterais: as ferramentas retornadas realizam leitura do plano de
+    contas e gravação de lançamentos em disco (ou em memória nos testes).
+
+    Args:
+        chart_repo: Repositório do plano de contas simplificado (``ADR-0003``).
+        ledger_repo: Repositório de persistência dos lançamentos aprovados.
+        operacao_original: Texto livre original submetido pelo usuário.
+
+    Returns:
+        Lista com ``consultar_plano_de_contas`` e ``registrar_lancamento_contabil``.
+    """
 
     def consultar_plano_de_contas(filtro: str | None = None) -> str:
         try:
@@ -123,7 +144,10 @@ def create_accounting_tools(
             return _to_json(
                 {
                     "status": "erro_tecnico",
-                    "mensagem": f"Falha técnica ao validar lançamento contra o plano de contas: {exc}",
+                    "mensagem": (
+                        "Falha técnica ao validar lançamento contra o plano de contas: "
+                        f"{exc}"
+                    ),
                 }
             )
 

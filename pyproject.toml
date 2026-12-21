@@ -23,6 +23,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
+    "ruff>=0.8.0",
 ]
 
 [project.scripts]
@@ -37,3 +38,10 @@ addopts = "-m 'not live'"
 markers = [
     "live: testes ponta a ponta que executam chamadas reais ao OpenRouter (requerem OPENROUTER_API_KEY).",
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

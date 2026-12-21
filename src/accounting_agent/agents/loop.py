@@ -1,4 +1,11 @@
-"""Agent loop controlado do AccountingAgent 0.4 (Ciclo 1)."""
+"""Agent loop controlado do AccountingAgent 0.4 (Ciclo 1).
+
+Responsabilidade: orquestrar planejamento explícito pré-ação, iterações limitadas
+com function calling, política diferenciada de falhas e gravação de evidências.
+Fronteira: não implementa regras contábeis nem acesso direto a arquivos de dados
+(delegados a ``skills/`` e ``tools/``).
+Referências: Princípio VI, ADR-0002, FR-002, FR-005, FR-006.
+"""
 
 from __future__ import annotations
 
@@ -51,7 +58,25 @@ def run_accounting_agent(
     recorder: ExecutionRecorder | None = None,
     max_iterations: int | None = None,
 ) -> ExecutionTrace:
-    """Executa o workflow completo: validação de entrada → plano explícito → agent loop → evidência."""
+    """Executa o workflow completo: validação, plano explícito, loop e evidência.
+
+    Efeitos colaterais: realiza chamadas de rede ao LLM (OpenRouter via LangChain),
+    lê o plano de contas em disco, persiste lançamentos aprovados e grava arquivo
+    Markdown de evidência (exceto quando repositórios/recorder são injetados).
+
+    Args:
+        operacao: Descrição em texto livre da operação contábil em português.
+        settings: Configurações da aplicação (padrão: carregado do ``.env``).
+        llm: Instância de LLM injetada opcionalmente (usada em testes).
+        chart_repo: Repositório opcional do plano de contas.
+        ledger_repo: Repositório opcional de persistência de lançamentos.
+        recorder: Gravador opcional de logs/evidências.
+        max_iterations: Sobrescrita opcional do limite de iterações (padrão ``8``).
+
+    Returns:
+        ``ExecutionTrace`` completo contendo status final, plano, chamadas de
+        ferramentas, lançamento validado (se aprovado) e caminho da evidência.
+    """
     cfg = settings or Settings()
     max_iter = max_iterations if max_iterations is not None else cfg.agent_max_iterations
 
@@ -152,7 +177,10 @@ def run_accounting_agent(
             return _finalize(
                 "entrada_invalida",
                 content
-                or "O agente encerrou sem registrar lançamento (dados insuficientes ou conta ausente no plano).",
+                or (
+                    "O agente encerrou sem registrar lançamento "
+                    "(dados insuficientes ou conta ausente no plano)."
+                ),
             )
 
         for tc in tool_calls:
@@ -188,7 +216,8 @@ def run_accounting_agent(
                     )
                 continue
 
-            # Execução com política de 1 retentativa para falha técnica (Q2)
+            # Por quê: Q2/FR-006 exige exatamente 1 retentativa controlada em falha
+            # técnica (range(2) = tentativa inicial + 1 retry) antes de encerrar.
             raw_output = ""
             call_status: ToolCallStatus = "erro_tecnico"
             parsed_output: dict[str, Any] = {}
@@ -228,13 +257,18 @@ def run_accounting_agent(
                 msg = parsed_output.get("mensagem") or raw_output
                 return _finalize(
                     "erro_ferramenta",
-                    f"Falha técnica persistente na ferramenta '{tool_name}' após retentativa: {msg}",
+                    f"Falha técnica persistente na ferramenta '{tool_name}' "
+                    f"após retentativa: {msg}",
                 )
 
             messages.append(ToolMessage(content=raw_output, tool_call_id=tool_call_id))
 
             # Critério de encerramento por sucesso (FR-005)
-            if tool_name == "registrar_lancamento_contabil" and parsed_output.get("status") == "registrado":
+            is_registered = (
+                tool_name == "registrar_lancamento_contabil"
+                and parsed_output.get("status") == "registrado"
+            )
+            if is_registered:
                 entry = AccountingEntry.model_validate(parsed_output["lancamento"])
                 return _finalize(
                     "sucesso",
@@ -242,14 +276,16 @@ def run_accounting_agent(
                     lancamento=entry,
                 )
 
-            # Política de até 2 tentativas de correção para erro de validação (Q2)
+            # Por quê: Q2/FR-006 permite até 2 tentativas de correção após o erro
+            # inicial; por isso encerramos estritamente na 3ª falha (> 2).
             if call_status == "erro_validacao":
                 validation_errors_count += 1
                 if validation_errors_count > MAX_VALIDATION_CORRECTIONS:
                     erros = parsed_output.get("validacao", {}).get("erros") or [raw_output]
                     return _finalize(
                         "erro_validacao",
-                        f"Lançamento rejeitado após {MAX_VALIDATION_CORRECTIONS} tentativas de correção: "
+                        f"Lançamento rejeitado após {MAX_VALIDATION_CORRECTIONS} "
+                        "tentativas de correção: "
                         + "; ".join(str(e) for e in erros),
                     )
                 rec.log_note(

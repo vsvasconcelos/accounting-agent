@@ -267,3 +267,17 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
 ### Atualização do mapa mental — Aula 3
 - **Pedido:** commitar atualização do mapa mental (`index.html` e `assets/mapamental.png`) com a Aula 3, mantendo a tag `v0.4` intacta.
 - **Ações:** commit e `push` na `main` de `index.html`, `assets/mapamental.png` e `docs/historico-interacoes.md`, preservando a tag `v0.4` em `b4a69a7`.
+- **Commit:** `a01057d` — `docs: atualiza mapa mental interativo e imagem com a Aula 3`.
+
+---
+
+## 2026-12-21
+
+### Padrões de código (`AGENTS.md`, `ruff`), docstrings PEP 257 e comentários cirúrgicos
+- **Pedido:** adicionar padrões PEP 8/PEP 257 em `AGENTS.md`, configurar `ruff` como dependência dev em `pyproject.toml`, enriquecer cabeçalhos, docstrings Google e comentários `# Por quê:` / `# Invariante:` nos 6 módulos prioritários de `src/accounting_agent/` sem alterar lógica funcional, nem a tag `v0.4` nem os diagramas do Archify, pausando antes do commit.
+- **Ações:**
+  - Adicionada seção `Padrões de Código e Documentação` em `AGENTS.md`.
+  - Configurado `ruff>=0.8.0` (`dev`), `line-length = 100`, `target-version = "py311"` e regras `["E", "F", "I", "W"]` em `pyproject.toml` e instalado no `.venv` (`ruff 0.17.8`).
+  - Enriquecidos cabeçalhos de módulo, docstrings Google (PEP 257) em português e comentários `# Por quê:` / `# Invariante:` em `agents/loop.py`, `agents/evidence.py`, `tools/accounting_tools.py`, `skills/double_entry.py`, `skills/chart_of_accounts.py` e `cli.py`, além de ajustes estritamente de formatação PEP 8 (`E501`/`I001`) em `agents/prompts.py`, `skills/models.py`, `tests/integration/test_agent_loop_resilience.py` e `tests/unit/test_evidence.py`.
+  - Validado com `.venv/bin/ruff check src/ tests/` (**All checks passed!**) e `.venv/bin/pytest -v` (**29 passed, 3 deselected in 0.47s**).
+  - Commit e `push` realizados na `main`, preservando a tag `v0.4` intacta em `b4a69a7`.

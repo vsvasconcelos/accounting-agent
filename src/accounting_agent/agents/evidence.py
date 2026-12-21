@@ -1,4 +1,10 @@
-"""Gravador estruturado de logs no terminal e evidências Markdown (com sanitização de segredos)."""
+"""Gravador estruturado de logs no terminal e evidências Markdown sanitizadas.
+
+Responsabilidade: registrar cronologicamente entrada, plano, chamadas de
+ferramentas e resultado final em stdout e em arquivo Markdown, mascarando segredos.
+Fronteira: não decide fluxo do loop nem chama LLM ou ferramentas contábeis.
+Referências: Princípio II, FR-010, FR-011, SC-003.
+"""
 
 from __future__ import annotations
 
@@ -28,18 +34,29 @@ def _slugify(text: str, max_len: int = 40) -> str:
 
 
 def format_plan_lines(plan: ExecutionPlan) -> str:
-    """Formata o ExecutionPlan como lista ordenada legível."""
+    """Formata o ``ExecutionPlan`` como lista ordenada legível para log e prompt.
+
+    Args:
+        plan: Plano explícito gerado antes da execução do agent loop.
+
+    Returns:
+        Texto multilinha com etapas ordenadas e critério de encerramento.
+    """
     ordered = sorted(plan.etapas, key=lambda s: s.ordem)
     lines: list[str] = []
     for step in ordered:
-        tool_hint = f" [ferramenta: `{step.ferramenta_prevista}`]" if step.ferramenta_prevista else ""
+        tool_hint = (
+            f" [ferramenta: `{step.ferramenta_prevista}`]"
+            if step.ferramenta_prevista
+            else ""
+        )
         lines.append(f"{step.ordem}. {step.acao}{tool_hint}")
     lines.append(f"Critério de encerramento: {plan.criterio_encerramento}")
     return "\n".join(lines)
 
 
 class ExecutionRecorder:
-    """Registra cronologicamente plano, chamadas de ferramentas e resultado (terminal + Markdown)."""
+    """Registra cronologicamente plano, tool calls e resultado (terminal + Markdown)."""
 
     def __init__(
         self,
@@ -49,6 +66,14 @@ class ExecutionRecorder:
         stream: TextIO | None = None,
         write_file: bool = True,
     ) -> None:
+        """Configura destino de saída, lista de segredos a mascarar e stream.
+
+        Args:
+            evidence_dir: Diretório para salvar arquivos Markdown de evidência.
+            secrets: Segredos explícitos (ex.: ``OPENROUTER_API_KEY``) a mascarar.
+            stream: Fluxo de saída de texto (padrão ``sys.stdout``).
+            write_file: Quando ``True``, grava o arquivo Markdown ao finalizar.
+        """
         self.evidence_dir = Path(evidence_dir) if evidence_dir is not None else None
         self._secrets = [s for s in (secrets or []) if s and len(s.strip()) >= 4]
         self._stream = stream if stream is not None else sys.stdout
@@ -56,7 +81,14 @@ class ExecutionRecorder:
         self._events: list[str] = []
 
     def sanitize(self, text: str) -> str:
-        """Remove qualquer credencial conhecida ou token OpenRouter antes de exibir ou gravar."""
+        """Mascara credenciais conhecidas e tokens OpenRouter com ``[REDACTED]``.
+
+        Args:
+            text: Texto bruto potencialmente contendo credenciais.
+
+        Returns:
+            Texto sanitizado seguro para exibição ou persistência (``FR-011``).
+        """
         sanitized = text
         for secret in self._secrets:
             sanitized = sanitized.replace(secret, "[REDACTED]")
@@ -64,7 +96,14 @@ class ExecutionRecorder:
         return sanitized
 
     def sanitize_obj(self, value: Any) -> Any:
-        """Sanitiza recursivamente dicionários, listas e strings."""
+        """Sanitiza recursivamente dicionários, listas e strings.
+
+        Args:
+            value: Estrutura Python arbitrária (ex.: argumentos de ferramenta).
+
+        Returns:
+            Cópia sanitizada preservando a estrutura original.
+        """
         if isinstance(value, str):
             return self.sanitize(value)
         if isinstance(value, dict):
@@ -74,6 +113,8 @@ class ExecutionRecorder:
         return value
 
     def _emit(self, line: str) -> None:
+        # Invariante: toda saída enviada ao terminal passa obrigatoriamente por
+        # sanitize() antes de tocar o stream (FR-011 / SC-003).
         safe = self.sanitize(line)
         self._events.append(safe)
         print(safe, file=self._stream)
@@ -103,17 +144,22 @@ class ExecutionRecorder:
     def log_finish(self, trace: ExecutionTrace) -> None:
         self._emit("\n--- Resultado Final ---")
         self._emit(
-            f"Status: {trace.status_final} | Iterações: {trace.iteracoes_executadas}/{trace.max_iteracoes}"
+            f"Status: {trace.status_final} | "
+            f"Iterações: {trace.iteracoes_executadas}/{trace.max_iteracoes}"
         )
         if trace.lancamento is not None:
             entry = trace.lancamento
-            self._emit(
-                f"Débito:  {entry.conta_debito.codigo} - {entry.conta_debito.nome} ({entry.conta_debito.grupo})"
+            debito = entry.conta_debito
+            credito = entry.conta_credito
+            valor_fmt = (
+                f"R$ {entry.valor:,.2f}"
+                .replace(",", "X")
+                .replace(".", ",")
+                .replace("X", ".")
             )
-            self._emit(
-                f"Crédito: {entry.conta_credito.codigo} - {entry.conta_credito.nome} ({entry.conta_credito.grupo})"
-            )
-            self._emit(f"Valor:   R$ {entry.valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", "."))
+            self._emit(f"Débito:  {debito.codigo} - {debito.nome} ({debito.grupo})")
+            self._emit(f"Crédito: {credito.codigo} - {credito.nome} ({credito.grupo})")
+            self._emit(f"Valor:   {valor_fmt}")
             self._emit(f"Histórico: {entry.historico}")
             self._emit(f"Justificativa: {entry.justificativa}")
             self._emit("Validação determinística: APROVADA")
@@ -170,9 +216,13 @@ class ExecutionRecorder:
                 args_pretty = json.dumps(
                     self.sanitize_obj(call.argumentos), ensure_ascii=False, indent=2
                 )
+                header = (
+                    f"### Chamada {idx} — Iteração {call.iteracao}: "
+                    f"`{call.ferramenta}` (`{call.status}`)"
+                )
                 lines.extend(
                     [
-                        f"### Chamada {idx} — Iteração {call.iteracao}: `{call.ferramenta}` (`{call.status}`)",
+                        header,
                         "",
                         "**Entrada:**",
                         "```json",
@@ -194,18 +244,26 @@ class ExecutionRecorder:
 
         if trace.lancamento is not None:
             entry: AccountingEntry = trace.lancamento
-            valor_br = f"R$ {entry.valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+            debito = entry.conta_debito
+            credito = entry.conta_credito
+            valor_br = (
+                f"R$ {entry.valor:,.2f}"
+                .replace(",", "X")
+                .replace(".", ",")
+                .replace("X", ".")
+            )
             lines.extend(
                 [
                     "| Campo | Valor |",
                     "| :--- | :--- |",
                     f"| **ID do Lançamento** | `{entry.id}` |",
-                    f"| **Débito** | `{entry.conta_debito.codigo}` — {entry.conta_debito.nome} ({entry.conta_debito.grupo}) |",
-                    f"| **Crédito** | `{entry.conta_credito.codigo}` — {entry.conta_credito.nome} ({entry.conta_credito.grupo}) |",
+                    f"| **Débito** | `{debito.codigo}` — {debito.nome} ({debito.grupo}) |",
+                    f"| **Crédito** | `{credito.codigo}` — {credito.nome} ({credito.grupo}) |",
                     f"| **Valor** | {valor_br} (`{entry.valor:.2f}`) |",
                     f"| **Histórico** | {entry.historico} |",
                     f"| **Justificativa** | {entry.justificativa} |",
-                    "| **Validação Determinística** | Aprovada (`débitos == créditos` e contas válidas no plano) |",
+                    "| **Validação Determinística** | "
+                    "Aprovada (`débitos == créditos` e contas válidas no plano) |",
                     "",
                 ]
             )
@@ -213,10 +271,22 @@ class ExecutionRecorder:
             lines.append(f"**Motivo de encerramento:** {trace.mensagem_final}")
             lines.append("")
 
+        # Invariante: o documento Markdown completo também passa por sanitize()
+        # como barreira final antes de retornar ou ser gravado em disco (FR-011).
         return self.sanitize("\n".join(lines))
 
     def save_evidence(self, trace: ExecutionTrace) -> Path | None:
-        """Grava o arquivo Markdown de evidência sanitizado em disco."""
+        """Grava o arquivo Markdown de evidência sanitizado em disco.
+
+        Efeitos colaterais: cria ``self.evidence_dir`` se necessário e escreve
+        arquivo ``.md`` em disco; emite o caminho salvo no stream configurado.
+
+        Args:
+            trace: Registro consolidado ``ExecutionTrace`` da execução.
+
+        Returns:
+            ``Path`` do arquivo gravado, ou ``None`` quando ``write_file=False``.
+        """
         if not self.write_file or self.evidence_dir is None:
             return None
 

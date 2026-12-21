@@ -1,4 +1,4 @@
-"""Testes unitários de observabilidade, ordem cronológica e sanitização de segredos (evidence.py)."""
+"""Testes unitários de observabilidade, ordem cronológica e sanitização (evidence.py)."""
 
 from __future__ import annotations
 
@@ -94,15 +94,27 @@ def test_evidence_preserves_chronological_order_in_terminal_and_markdown(
 
     terminal_out = buf.getvalue()
     assert terminal_out.index("Operação recebida:") < terminal_out.index("Plano Explícito Gerado")
-    assert terminal_out.index("Plano Explícito Gerado") < terminal_out.index("consultar_plano_de_contas")
-    assert terminal_out.index("consultar_plano_de_contas") < terminal_out.index("registrar_lancamento_contabil")
-    assert terminal_out.index("registrar_lancamento_contabil") < terminal_out.index("Validação determinística: APROVADA")
+    assert (
+        terminal_out.index("Plano Explícito Gerado")
+        < terminal_out.index("consultar_plano_de_contas")
+    )
+    assert (
+        terminal_out.index("consultar_plano_de_contas")
+        < terminal_out.index("registrar_lancamento_contabil")
+    )
+    assert (
+        terminal_out.index("registrar_lancamento_contabil")
+        < terminal_out.index("Validação determinística: APROVADA")
+    )
 
     assert saved_path is not None and saved_path.exists()
     md = saved_path.read_text(encoding="utf-8")
     assert md.index("## 2. Operação Recebida") < md.index("## 3. Plano Explícito Gerado")
     assert md.index("## 3. Plano Explícito Gerado") < md.index("## 4. Execução do Agent Loop")
-    assert md.index("## 4. Execução do Agent Loop") < md.index("## 5. Validação Determinística e Resultado Final")
+    assert (
+        md.index("## 4. Execução do Agent Loop")
+        < md.index("## 5. Validação Determinística e Resultado Final")
+    )
     assert "4.1.2" in md and "1.1.2" in md and "R$ 2.500,00" in md
 
 
