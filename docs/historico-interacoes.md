@@ -293,4 +293,12 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Diagnosticado que `planner.py` não tinha erro de código (`py_compile` e `ruff` limpos); o alerta da IDE vinha do interpretador global `miniforge3` sem `langchain_core`/`accounting_agent` (solução: selecionar `.venv/bin/python`).
   - Enriquecidos cabeçalhos, docstrings Google e comentários conceituais em `skills/models.py`, `agents/planner.py`, `llm/openrouter.py`, `config.py`, `skills/ledger.py` e `agents/prompts.py`.
   - Validado com `.venv/bin/ruff check src/ tests/` (**All checks passed!**) e `.venv/bin/pytest -v` (**29 passed, 3 deselected in 0.77s**).
+  - Commit realizado na `main` preservando a tag `v0.4` intacta em `b4a69a7` (`55c9a69`, publicado em `origin/main`).
+
+### Guia arquitetural e mapa do código (`docs/arquitetura/README.md`)
+- **Pedido:** criar `docs/arquitetura/README.md` com o mapa completo dos 13 módulos, diagramas Archify, fluxo ASCII ponta a ponta e inventário de dados/testes (`v0.4`), conectando-o ao `README.md` e à Seção 4 de `docs/desafio_1/relatorio_final.md`, sem alterar `src/`, `pyproject.toml` ou a tag `v0.4`, pausando antes de commit/push.
+- **Ações:**
+  - Criado `docs/arquitetura/README.md` no padrão didático de `specs/README.md` e `docs/adr/README.md` (callout introdutório, Seção 1 Archify local + GitHub Pages + SVGs, Seção 2 fluxo ASCII com guardrails, Seção 3 mapa dos 13 módulos em `src/accounting_agent/` e Seção 4 dados + `32` testes).
+  - Adicionados links diretos em `README.md` (seções de Arquitetura Visual e Documentação) e em `docs/desafio_1/relatorio_final.md` (Seção 4 — Execução, preservando as 7 seções oficiais).
+  - Validados todos os `69` links relativos nos 3 arquivos, preservando `src/`, `pyproject.toml` e a tag `v0.4` (`b4a69a7`).
   - Commit realizado na `main` preservando a tag `v0.4` intacta em `b4a69a7`.

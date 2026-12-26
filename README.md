@@ -77,7 +77,7 @@ Conforme registrado no [**ADR-0001**](docs/adr/0001-uso-de-adrs-e-spec-driven-de
 
 ## 🏗️ Arquitetura Visual (`v0.4`)
 
-Os diagramas abaixo são rastreados diretamente no código-fonte de `src/accounting_agent/` (gerados sob demanda com [Archify](https://github.com/tt-a1i/archify) fora das dependências do `pyproject.toml`). Enquanto [`docs/adr/`](docs/adr/) preserva o *porquê* das decisões arquiteturais, estes diagramas mostram o *como* vigente do marco `v0.4`.
+Os diagramas abaixo são rastreados diretamente no código-fonte de `src/accounting_agent/` (gerados sob demanda com [Archify](https://github.com/tt-a1i/archify) fora das dependências do `pyproject.toml`). Enquanto [`docs/adr/`](docs/adr/) preserva o *porquê* das decisões arquiteturais, estes diagramas mostram o *como* vigente do marco `v0.4`. Para o mapa completo dos 13 módulos, fluxo ponta a ponta em ASCII e suíte de testes, consulte o guia arquitetural em [`docs/arquitetura/README.md`](docs/arquitetura/README.md).
 
 ### Arquitetura em Camadas (`v0.4`)
 
@@ -199,6 +199,7 @@ pytest -m live -s -v
 
 ## 📚 Documentação e Experimentos
 
+- **Arquitetura e Mapa do Código (`v0.4`):** guia consolidado dos 13 módulos, fluxo ponta a ponta, diagramas Archify e testes em [`docs/arquitetura/README.md`](docs/arquitetura/README.md).
 - **Especificações e Planos (SDD):** índice navegável por ciclo/feature em [`specs/README.md`](specs/README.md).
 - **Decisões Arquiteturais (ADRs):** histórico de decisões em [`docs/adr/`](docs/adr/).
 - **Experimentos e Histórico:** registros de experimentos em [`docs/`](docs/) e histórico contínuo em [`docs/historico-interacoes.md`](docs/historico-interacoes.md).

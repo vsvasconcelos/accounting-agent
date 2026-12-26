@@ -77,6 +77,8 @@ Definidas em [`src/accounting_agent/tools/accounting_tools.py`](../../src/accoun
 
 ### Diagramas Visuais da Arquitetura e do Agent Loop (`v0.4`)
 
+- **Mapa Completo do Código (`v0.4`):** consulte [`docs/arquitetura/README.md`](../arquitetura/README.md) para o índice completo dos 13 módulos em `src/accounting_agent/`, diagrama ASCII ponta a ponta e inventário dos `32` testes.
+- **Fluxo resumido:** `cli.py` → `config.py` → `agents/loop.py` (`openrouter.py`, `planner.py`, `prompts.py`) → `tools/accounting_tools.py` (`consultar_plano_de_contas` / `registrar_lancamento_contabil`) → `skills/` (`chart_of_accounts.py`, `double_entry.py`, `ledger.py` + `data/plano_de_contas.json`) → `agents/evidence.py` (`stdout` + `output/evidencias/*.md` sanitizado).
 - **Arquitetura em Camadas:** [![Arquitetura v0.4](../../assets/v0.4-arquitetura.svg)](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-arquitetura.html) *(versão interativa: [`docs/arquitetura/v0.4-arquitetura.html`](../arquitetura/v0.4-arquitetura.html))*
 - **Fluxo do Agent Loop:** [![Agent Loop v0.4](../../assets/v0.4-agent-loop.svg)](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-agent-loop.html) *(versão interativa: [`docs/arquitetura/v0.4-agent-loop.html`](../arquitetura/v0.4-agent-loop.html))*
 
