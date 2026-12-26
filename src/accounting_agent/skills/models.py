@@ -1,4 +1,11 @@
-"""Entidades de domínio Pydantic v2 do AccountingAgent (Ciclo 1)."""
+"""Entidades de domínio Pydantic v2 do AccountingAgent (Ciclo 1).
+
+Responsabilidade: definir contratos tipados de entrada, plano, lançamento
+contábil, validação determinística e trilha de execução com precisão monetária.
+Fronteira: não executa I/O em disco, não chama LLM nem aplica regras de negócio
+contra o plano de contas (delegadas a ``skills/double_entry.py``).
+Referências: FR-007, FR-008, data-model.md.
+"""
 
 from __future__ import annotations
 
@@ -20,11 +27,24 @@ ExecutionStatus = Literal[
     "erro_configuracao",
 ]
 
+# Por quê: valores monetários em contabilidade nunca usam float binário
+# (sujeito a erros como 0.1 + 0.2 != 0.3); Decimal com ROUND_HALF_UP garante
+# arredondamento comercial exato em 2 casas decimais (FR-008).
 _TWO_PLACES = Decimal("0.01")
 
 
 def quantize_money(value: Decimal | int | float | str) -> Decimal:
-    """Converte um valor numérico/string para Decimal com 2 casas decimais."""
+    """Converte um valor numérico ou string para ``Decimal`` com 2 casas decimais.
+
+    Args:
+        value: Valor monetário em ``Decimal``, ``int``, ``float`` ou ``str``.
+
+    Returns:
+        Instância ``Decimal`` finita arredondada com ``ROUND_HALF_UP`` (``0.01``).
+
+    Raises:
+        ValueError: Se o valor não puder ser convertido ou não for finito.
+    """
     try:
         dec = value if isinstance(value, Decimal) else Decimal(str(value).strip())
     except (InvalidOperation, ValueError) as exc:
@@ -83,7 +103,13 @@ class ExecutionPlan(BaseModel):
 
 
 class AccountingEntryProposal(BaseModel):
-    """Proposta de lançamento em partidas dobradas submetida à validação determinística."""
+    """Rascunho não confiável de lançamento proposto pelo LLM antes da validação.
+
+    Conceito: separa explicitamente a entrada crua vinda do function calling
+    (que pode conter contas inexistentes ou débito != crédito) do lançamento
+    aprovado (``AccountingEntry``). As regras de domínio são checadas em bloco
+    por ``validate_double_entry()`` (FR-008).
+    """
 
     conta_debito: str = Field(...)
     conta_credito: str = Field(...)
@@ -92,6 +118,8 @@ class AccountingEntryProposal(BaseModel):
     historico: str = Field(...)
     justificativa: str = Field(...)
 
+    # Conceito: mode="before" intercepta float/int/str vindos do JSON do LLM
+    # antes da validação padrão do Pydantic, normalizando-os via quantize_money().
     @field_validator("valor_debito", "valor_credito", mode="before")
     @classmethod
     def _parse_money(cls, value: Any) -> Decimal:
@@ -99,7 +127,12 @@ class AccountingEntryProposal(BaseModel):
 
 
 class AccountingEntry(BaseModel):
-    """Lançamento contábil validado deterministicamente e aprovado para persistência."""
+    """Lançamento contábil validado deterministicamente e aprovado para persistência.
+
+    Invariante: só deve ser instanciado após ``validate_double_entry()`` aprovar
+    a ``AccountingEntryProposal``, recebendo instâncias reais de ``Account`` e
+    carregando o selo imutável ``validado_deterministicamente = True`` (FR-007).
+    """
 
     id: str = Field(default_factory=lambda: str(uuid4()))
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -109,6 +142,8 @@ class AccountingEntry(BaseModel):
     valor: Decimal = Field(..., gt=Decimal("0"))
     historico: str = Field(..., min_length=1)
     justificativa: str = Field(..., min_length=1)
+    # Invariante: Literal[True] impede no nível de tipo a persistência de
+    # qualquer lançamento que não tenha passado pela validação determinística.
     validado_deterministicamente: Literal[True] = True
 
     @field_validator("valor", mode="before")

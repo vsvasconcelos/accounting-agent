@@ -281,3 +281,16 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Enriquecidos cabeçalhos de módulo, docstrings Google (PEP 257) em português e comentários `# Por quê:` / `# Invariante:` em `agents/loop.py`, `agents/evidence.py`, `tools/accounting_tools.py`, `skills/double_entry.py`, `skills/chart_of_accounts.py` e `cli.py`, além de ajustes estritamente de formatação PEP 8 (`E501`/`I001`) em `agents/prompts.py`, `skills/models.py`, `tests/integration/test_agent_loop_resilience.py` e `tests/unit/test_evidence.py`.
   - Validado com `.venv/bin/ruff check src/ tests/` (**All checks passed!**) e `.venv/bin/pytest -v` (**29 passed, 3 deselected in 0.47s**).
   - Commit e `push` realizados na `main`, preservando a tag `v0.4` intacta em `b4a69a7`.
+- **Commit:** `57f0c7b` — `chore: adiciona padrões PEP 8/PEP 257 em AGENTS.md, configura ruff e enriquece docstrings e comentários`.
+
+---
+
+## 2026-12-26
+
+### Diagnóstico do interpretador em `planner.py` e enriquecimento didático dos 6 módulos restantes
+- **Pedido:** verificar alerta de erro no editor em `planner.py` e enriquecer docstrings (PEP 257 Google em português) e comentários conceituais (`# Por quê:` / `# Invariante:` / `# Conceito:`) nos 6 módulos restantes de `src/accounting_agent/` sem alterar lógica funcional, tag `v0.4` nem diagramas do Archify, pausando antes do commit.
+- **Ações:**
+  - Diagnosticado que `planner.py` não tinha erro de código (`py_compile` e `ruff` limpos); o alerta da IDE vinha do interpretador global `miniforge3` sem `langchain_core`/`accounting_agent` (solução: selecionar `.venv/bin/python`).
+  - Enriquecidos cabeçalhos, docstrings Google e comentários conceituais em `skills/models.py`, `agents/planner.py`, `llm/openrouter.py`, `config.py`, `skills/ledger.py` e `agents/prompts.py`.
+  - Validado com `.venv/bin/ruff check src/ tests/` (**All checks passed!**) e `.venv/bin/pytest -v` (**29 passed, 3 deselected in 0.77s**).
+  - Commit realizado na `main` preservando a tag `v0.4` intacta em `b4a69a7`.

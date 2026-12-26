@@ -1,12 +1,18 @@
 """Prompts enxutos de planejamento e execução do AccountingAgent (Ciclo 1).
 
-IMPORTANTE (FR-003): nenhum código ou nome de conta do plano de contas deve ser
-embutido neste módulo. O agente deve sempre consultar a ferramenta
-`consultar_plano_de_contas` dinamicamente.
+Responsabilidade: separar as instruções da fase de planejamento (``PLANNER_*``)
+das instruções da fase de execução com ferramentas (``AGENT_*``).
+Fronteira: não carrega arquivos, não conhece dados do plano de contas e não
+invoca o LLM diretamente.
+Referências: Princípio VI, FR-002, FR-003.
 """
 
 from __future__ import annotations
 
+# Invariante (FR-003): nenhum código ou nome de conta do plano de contas pode
+# aparecer em PLANNER_* ou AGENT_* — a descoberta ocorre apenas via ferramenta.
+# Conceito: separar PLANNER_* de AGENT_* garante que o plano ordenado seja gerado
+# antes da ação, sem misturar o papel de planejador com o despacho de tool calls.
 PLANNER_SYSTEM_PROMPT = (
     "Você é um agente contábil brasileiro rigoroso operando sob o método das "
     "partidas dobradas.\n\n"
@@ -54,7 +60,15 @@ AGENT_SYSTEM_PROMPT = (
 
 
 def build_agent_user_prompt(operacao: str, plano_formatado: str) -> str:
-    """Monta a mensagem inicial do usuário no agent loop incluindo o plano aprovado."""
+    """Monta a mensagem inicial do usuário no agent loop incluindo o plano gerado.
+
+    Args:
+        operacao: Texto livre original da operação contábil recebida.
+        plano_formatado: Lista ordenada de etapas gerada previamente pelo planner.
+
+    Returns:
+        Prompt pronto para compor a ``HumanMessage`` inicial do loop.
+    """
     return (
         f'Operação contábil recebida:\n"{operacao}"\n\n'
         f"Plano ordenado de etapas a seguir:\n{plano_formatado}\n\n"
