@@ -301,4 +301,11 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Criado `docs/arquitetura/README.md` no padrão didático de `specs/README.md` e `docs/adr/README.md` (callout introdutório, Seção 1 Archify local + GitHub Pages + SVGs, Seção 2 fluxo ASCII com guardrails, Seção 3 mapa dos 13 módulos em `src/accounting_agent/` e Seção 4 dados + `32` testes).
   - Adicionados links diretos em `README.md` (seções de Arquitetura Visual e Documentação) e em `docs/desafio_1/relatorio_final.md` (Seção 4 — Execução, preservando as 7 seções oficiais).
   - Validados todos os `69` links relativos nos 3 arquivos, preservando `src/`, `pyproject.toml` e a tag `v0.4` (`b4a69a7`).
-  - Commit realizado na `main` preservando a tag `v0.4` intacta em `b4a69a7`.
+  - Commit realizado na `main` preservando a tag `v0.4` intacta em `b4a69a7` (`551a915`, publicado em `origin/main`).
+
+### Diagrama `tree` da estrutura de pacotes e módulos (`v0.4-estrutura`)
+- **Pedido:** gerar via Archify (`tree`) o mapa visual dos pacotes e 13 módulos de `src/accounting_agent/` (`v0.4`) em `docs/arquitetura/v0.4-estrutura.html` e `assets/v0.4-estrutura.svg`, embutir a imagem clicável em `docs/arquitetura/README.md`, atualizar o histórico e pausar antes de commitar.
+- **Ações:**
+  - Gerado e validado via `archify finalize tree --quality showcase` (`validate`, `deliver`, `check`, `browser-check` aprovados com `0` diagnósticos e `18/18` referências verificadas no commit `551a915`) o diagrama `docs/arquitetura/v0.4-estrutura.html` e exportado `assets/v0.4-estrutura.svg` (receipts temporários mantidos em `.archify/`, ignorado pelo Git).
+  - Adicionados tabela e imagem clicável em `docs/arquitetura/README.md`, preservando `src/`, `pyproject.toml` e a tag `v0.4` (`b4a69a7`).
+  - Atualizadas as skills globais `archify` e `archify-pr` para a versão `3.4.0` (`archify doctor` aprovado) e realizado commit na `main` preservando a tag `v0.4` intacta em `b4a69a7`.

@@ -12,6 +12,13 @@ Os diagramas abaixo são rastreados diretamente no código-fonte de `src/account
 | :--- | :---: | :---: | :---: | :--- |
 | **Arquitetura em Camadas (`v0.4`)** | [Abrir no GitHub Pages](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-arquitetura.html) | [`v0.4-arquitetura.html`](v0.4-arquitetura.html) | [`v0.4-arquitetura.svg`](../../assets/v0.4-arquitetura.svg) | Fronteira entre CLI, configuração, *agent loop*, LLM (OpenRouter), *tools*, *skills*, dados JSON e evidências. |
 | **Fluxo do Agent Loop (`v0.4`)** | [Abrir no GitHub Pages](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-agent-loop.html) | [`v0.4-agent-loop.html`](v0.4-agent-loop.html) | [`v0.4-agent-loop.svg`](../../assets/v0.4-agent-loop.svg) | Planejamento pré-execução, *function calling*, validação determinística, políticas de retry (`2x`/`1x`) e limite de iterações. |
+| **Estrutura de Pacotes e Módulos (`v0.4`)** | [Abrir no GitHub Pages](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-estrutura.html) | [`v0.4-estrutura.html`](v0.4-estrutura.html) | [`v0.4-estrutura.svg`](../../assets/v0.4-estrutura.svg) | Árvore completa dos pacotes e 13 módulos de `src/accounting_agent/` com referências diretas ao código. |
+
+### Árvore de Pacotes e Módulos (`v0.4`)
+
+[![Estrutura de Pacotes e Módulos — AccountingAgent v0.4](../../assets/v0.4-estrutura.svg)](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-estrutura.html)
+
+*Clique na imagem para explorar a versão interativa ([HTML standalone](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-estrutura.html)) com referências verificadas aos 4 subpacotes e 13 módulos de `src/accounting_agent/`.*
 
 ---
 
