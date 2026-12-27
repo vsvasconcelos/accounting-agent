@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "baseline": null,
+  "comparison": null,
+  "findings": {
+    "COMP-8ea5100b41be": {
+      "status": "open"
+    },
+    "COMP-56885089621e": {
+      "status": "open"
+    }
+  },
+  "findingsSha256": "d1e89b548a05346bd298b5c3e343a9f6f49bf338fbb7a49efe4772b05afad9a0"
+}

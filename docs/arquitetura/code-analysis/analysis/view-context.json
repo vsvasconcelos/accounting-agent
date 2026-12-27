@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "mode": "diagram",
+  "ir": {
+    "schema_version": 1,
+    "diagram_type": "architecture",
+    "meta": {
+      "title": "AccountingAgent v0.4 — Arquitetura em Camadas",
+      "output": "docs/arquitetura/v0.4-arquitetura.html",
+      "quality_profile": "showcase",
+      "repository": {
+        "url": "https://github.com/vsvasconcelos/accounting-agent.git",
+        "provider": "github",
+        "link_mode": "web",
+        "revision": "ca78fc0d2ceb5d4b1c55cc57fe74a59c51bf4d68"
+      },
+      "locale": "en"
+    },
+    "layout": {
+      "mode": "auto"
+    },
+    "components": [
+      {
+        "id": "usuario",
+        "type": "external",
+        "label": "Usuário / Avaliador",
+        "sublabel": "Operação em texto livre"
+      },
+      {
+        "id": "cli",
+        "type": "frontend",
+        "label": "CLI",
+        "sublabel": "cli.py · __main__.py",
+        "tag": "accounting-agent",
+        "sources": [
+          {
+            "path": "src/accounting_agent/cli.py",
+            "line": 1,
+            "end_line": 65
+          },
+          {
+            "path": "src/accounting_agent/__main__.py",
+            "line": 1,
+            "end_line": 10
+          }
+        ]
+      },
+      {
+        "id": "config",
+        "type": "security",
+        "label": "Configuração (.env)",
+        "sublabel": "config.py · SecretStr",
+        "tag": "OPENROUTER_API_KEY",
+        "sources": [
+          {
+            "path": "src/accounting_agent/config.py",
+            "line": 1,
+            "end_line": 56
+          }
+        ]
+      },
+      {
+        "id": "planner",
+        "type": "backend",
+        "label": "Planner",
+        "sublabel": "agents/planner.py",
+        "tag": "ExecutionPlan",
+        "sources": [
+          {
+            "path": "src/accounting_agent/agents/planner.py",
+            "line": 1,
+            "end_line": 23
+          },
+          {
+            "path": "src/accounting_agent/agents/prompts.py",
+            "line": 1,
+            "end_line": 46
+          }
+        ]
+      },
+      {
+        "id": "loop",
+        "type": "backend",
+        "label": "Agent Loop",
+        "sublabel": "agents/loop.py",
+        "tag": "max 8 iter · retries",
+        "href": "v0.4-agent-loop.html",
+        "sources": [
+          {
+            "path": "src/accounting_agent/agents/loop.py",
+            "line": 1,
+            "end_line": 263
+          }
+        ]
+      },
+      {
+        "id": "openrouter",
+        "type": "cloud",
+        "label": "OpenRouter LLM",
+        "sublabel": "llm/openrouter.py",
+        "tag": "ChatOpenAI real",
+        "sources": [
+          {
+            "path": "src/accounting_agent/llm/openrouter.py",
+            "line": 1,
+            "end_line": 23
+          }
+        ]
+      },
+      {
+        "id": "tools",
+        "type": "messagebus",
+        "label": "Accounting Tools",
+        "sublabel": "tools/accounting_tools.py",
+        "tag": "function calling",
+        "sources": [
+          {
+            "path": "src/accounting_agent/tools/accounting_tools.py",
+            "line": 1,
+            "end_line": 187
+          }
+        ]
+      },
+      {
+        "id": "skills",
+        "type": "backend",
+        "label": "Skills Determinísticas",
+        "sublabel": "double_entry · chart · ledger",
+        "tag": "Decimal · Pydantic",
+        "sources": [
+          {
+            "path": "src/accounting_agent/skills/double_entry.py",
+            "line": 1,
+            "end_line": 83
+          },
+          {
+            "path": "src/accounting_agent/skills/chart_of_accounts.py",
+            "line": 1,
+            "end_line": 90
+          },
+          {
+            "path": "src/accounting_agent/skills/ledger.py",
+            "line": 1,
+            "end_line": 77
+          }
+        ]
+      },
+      {
+        "id": "evidence",
+        "type": "security",
+        "label": "Evidence Recorder",
+        "sublabel": "agents/evidence.py",
+        "tag": "[REDACTED]",
+        "sources": [
+          {
+            "path": "src/accounting_agent/agents/evidence.py",
+            "line": 1,
+            "end_line": 229
+          }
+        ]
+      },
+      {
+        "id": "plano_json",
+        "type": "database",
+        "label": "Plano de Contas",
+        "sublabel": "data/plano_de_contas.json",
+        "tag": "7 contas · fora do prompt",
+        "sources": [
+          {
+            "path": "data/plano_de_contas.json",
+            "line": 1,
+            "end_line": 37
+          }
+        ]
+      },
+      {
+        "id": "output_store",
+        "type": "database",
+        "label": "Saídas Locais",
+        "sublabel": "output/lancamentos.json",
+        "tag": "evidencias/*.md"
+      }
+    ],
+    "connections": [
+      {
+        "id": "user-cli",
+        "from": "usuario",
+        "to": "cli",
+        "label": "texto livre",
+        "variant": "emphasis"
+      },
+      {
+        "id": "cli-config",
+        "from": "cli",
+        "to": "config",
+        "label": "load_settings()",
+        "variant": "security"
+      },
+      {
+        "id": "cli-loop",
+        "from": "cli",
+        "to": "loop",
+        "label": "run_accounting_agent",
+        "variant": "emphasis"
+      },
+      {
+        "id": "loop-planner",
+        "from": "loop",
+        "to": "planner",
+        "label": "gera plano",
+        "variant": "emphasis"
+      },
+      {
+        "id": "planner-llm",
+        "from": "planner",
+        "to": "openrouter",
+        "label": "structured output"
+      },
+      {
+        "id": "loop-llm",
+        "from": "loop",
+        "to": "openrouter",
+        "label": "bind_tools()",
+        "variant": "emphasis"
+      },
+      {
+        "id": "loop-tools",
+        "from": "loop",
+        "to": "tools",
+        "label": "tool_calls",
+        "variant": "emphasis"
+      },
+      {
+        "id": "tools-skills",
+        "from": "tools",
+        "to": "skills",
+        "label": "valida partidas dobradas"
+      },
+      {
+        "id": "skills-plano",
+        "from": "skills",
+        "to": "plano_json",
+        "label": "lê JSON"
+      },
+      {
+        "id": "skills-output",
+        "from": "skills",
+        "to": "output_store",
+        "label": "persiste lançamento",
+        "variant": "dashed"
+      },
+      {
+        "id": "loop-evidence",
+        "from": "loop",
+        "to": "evidence",
+        "label": "logs cronológicos",
+        "variant": "security"
+      },
+      {
+        "id": "evidence-output",
+        "from": "evidence",
+        "to": "output_store",
+        "label": "salva .md sanitizado",
+        "variant": "dashed"
+      }
+    ],
+    "cards": [
+      {
+        "dot": "cyan",
+        "title": "Arquitetura Neuro-Simbólica",
+        "items": [
+          "LLM real via OpenRouter (ChatOpenAI) raciocina e planeja",
+          "Validação de partidas dobradas 100% determinística em Decimal"
+        ]
+      },
+      {
+        "dot": "emerald",
+        "title": "Fonte Única Fora do Prompt",
+        "items": [
+          "data/plano_de_contas.json lido apenas via consultar_plano_de_contas",
+          "Mesma fonte reutilizada na validação de registrar_lancamento_contabil"
+        ]
+      },
+      {
+        "dot": "rose",
+        "title": "Harness, Segurança e Navegação",
+        "items": [
+          "Credenciais em .env via SecretStr e sanitizadas ([REDACTED]) nos logs",
+          "Clique no nó Agent Loop para abrir o fluxo detalhado (v0.4-agent-loop.html)"
+        ]
+      }
+    ]
+  },
+  "map": null,
+  "inputs": {
+    "graphSha256": "c9e7e17b95670774e1a9e3e126402c8a0d69373043d6341395841e58f72c0f7b",
+    "findingsSha256": "d1e89b548a05346bd298b5c3e343a9f6f49bf338fbb7a49efe4772b05afad9a0"
+  },
+  "run": {
+    "locale": "en",
+    "openAnalysis": true,
+    "resume": {
+      "command": "node /home/vsvasconcelos/.gemini/config/skills/archify/bin/archify.mjs start /home/vsvasconcelos/projetos/accounting-agent --ir /home/vsvasconcelos/projetos/accounting-agent/.archify/architecture-v04-arquitetura-20261219-171600/candidate.json --out /home/vsvasconcelos/projetos/accounting-agent/.archify/code-analysis --locale en --language py --baseline /home/vsvasconcelos/projetos/accounting-agent/.archify/code-analysis/baseline.json --quality showcase",
+      "shell": "POSIX sh"
+    },
+    "suppressed": [],
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/target/**/*.java",
+      "**/target/**/*.kt",
+      "**/coverage/**",
+      "**/*.d.ts",
+      "**/venv/**",
+      "**/venv-*/**",
+      "**/.venv/**",
+      "**/site-packages/**",
+      "**/__pycache__/**",
+      "**/.pytest_cache/**",
+      "**/.git/**",
+      "**/_archive/**"
+    ],
+    "otherLanguages": [],
+    "boundaries": null
+  }
+}

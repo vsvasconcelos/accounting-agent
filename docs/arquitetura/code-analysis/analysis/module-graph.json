@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "727c05a040f754a672c732847b0970a4ba66633a",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://github.com/vsvasconcelos/accounting-agent.git",
+    "language": "py",
+    "adapter": "pyright-parser@1.1.414/python-3.14",
+    "adapterRevision": 18,
+    "snapshotId": "b3e61f007a312c594b1eb2f1f85437cefe5b29ad68bd6aac530a685d64bf597a"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 10
+  },
+  "modules": [
+    {
+      "id": "specify-scripts",
+      "label": ".specify/scripts",
+      "path": ".specify/scripts",
+      "files": 1,
+      "loc": 245,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        ".specify/scripts/bash/markdown_sections.py"
+      ]
+    },
+    {
+      "id": "src-accounting_agent",
+      "label": "src/accounting_agent",
+      "path": "src/accounting_agent",
+      "files": 18,
+      "loc": 1718,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "src/accounting_agent/__init__.py",
+        "src/accounting_agent/agents/__init__.py",
+        "src/accounting_agent/cli.py"
+      ]
+    }
+  ],
+  "fileModules": {
+    ".specify/scripts/bash/markdown_sections.py": "specify-scripts",
+    "src/accounting_agent/__init__.py": "src-accounting_agent",
+    "src/accounting_agent/__main__.py": "src-accounting_agent",
+    "src/accounting_agent/agents/__init__.py": "src-accounting_agent",
+    "src/accounting_agent/agents/evidence.py": "src-accounting_agent",
+    "src/accounting_agent/agents/loop.py": "src-accounting_agent",
+    "src/accounting_agent/agents/planner.py": "src-accounting_agent",
+    "src/accounting_agent/agents/prompts.py": "src-accounting_agent",
+    "src/accounting_agent/cli.py": "src-accounting_agent",
+    "src/accounting_agent/config.py": "src-accounting_agent",
+    "src/accounting_agent/llm/__init__.py": "src-accounting_agent",
+    "src/accounting_agent/llm/openrouter.py": "src-accounting_agent",
+    "src/accounting_agent/skills/__init__.py": "src-accounting_agent",
+    "src/accounting_agent/skills/chart_of_accounts.py": "src-accounting_agent",
+    "src/accounting_agent/skills/double_entry.py": "src-accounting_agent",
+    "src/accounting_agent/skills/ledger.py": "src-accounting_agent",
+    "src/accounting_agent/skills/models.py": "src-accounting_agent",
+    "src/accounting_agent/tools/__init__.py": "src-accounting_agent",
+    "src/accounting_agent/tools/accounting_tools.py": "src-accounting_agent"
+  },
+  "edges": [],
+  "unresolved": {
+    "external": 95,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

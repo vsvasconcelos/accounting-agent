@@ -308,4 +308,22 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
 - **Ações:**
   - Gerado e validado via `archify finalize tree --quality showcase` (`validate`, `deliver`, `check`, `browser-check` aprovados com `0` diagnósticos e `18/18` referências verificadas no commit `551a915`) o diagrama `docs/arquitetura/v0.4-estrutura.html` e exportado `assets/v0.4-estrutura.svg` (receipts temporários mantidos em `.archify/`, ignorado pelo Git).
   - Adicionados tabela e imagem clicável em `docs/arquitetura/README.md`, preservando `src/`, `pyproject.toml` e a tag `v0.4` (`b4a69a7`).
-  - Atualizadas as skills globais `archify` e `archify-pr` para a versão `3.4.0` (`archify doctor` aprovado) e realizado commit na `main` preservando a tag `v0.4` intacta em `b4a69a7`.
+  - Atualizadas as skills globais `archify` e `archify-pr` para a versão `3.4.0` (`archify doctor` aprovado) e realizado commit na `main` preservando a tag `v0.4` intacta em `b4a69a7` (`727c05a`, publicado em `origin/main`).
+
+---
+
+## 2026-12-27
+
+### Archify Code Analysis (Architecture Diagnosis — Python)
+- **Pedido:** executar `archify code-analysis prepare` (`--language py`) cruzando com `.archify/architecture-v04-arquitetura-20261219-171600/candidate.json` (`--ir`), salvando fora do Git em `.archify/code-analysis/`.
+- **Ações:**
+  - Gerado workbench em `.archify/code-analysis/analysis/repo.analysis.html` (`pyright-parser@1.1.414/python-3.14`, `19` arquivos analisados, `0` erros de parse).
+  - Resultado: `0` erros de acoplamento/ciclos e `2` warnings de complexidade ciclomática (`run_accounting_agent` em `src/accounting_agent/agents/loop.py:51` com complexidade `39`; `replace_section` em `.specify/scripts/bash/markdown_sections.py:122` com complexidade `35`, fora do diagrama). Nenhum arquivo de código alterado.
+
+### Seção de Pacotes e Módulos no `README.md` e publicação do Code Analysis
+- **Pedido:** adicionar seção didática `## 📦 Pacotes e Módulos (src/accounting_agent/)` com árvore ASCII anotada no `README.md`, copiar `.archify/code-analysis/` para `docs/arquitetura/code-analysis/` e adicionar o link do GitHub Pages no `README.md`, preservando `src/`, `pyproject.toml` e tag `v0.4`, pausando antes de commitar.
+- **Ações:**
+  - Copiado `.archify/code-analysis/` para `docs/arquitetura/code-analysis/` (incluindo `architecture.html` e `analysis/repo.analysis.html`, verificado sem segredos).
+  - Atualizado `README.md` com a nova seção `## 📦 Pacotes e Módulos (src/accounting_agent/)` (introdução didática + árvore ASCII completa anotada) e subseção de Diagnóstico Arquitetural apontando para `https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/code-analysis/architecture.html` e `analysis/repo.analysis.html`.
+  - Validados todos os `20` links relativos do `README.md`, preservando `src/`, `pyproject.toml` e tag `v0.4` (`b4a69a7`).
+  - Commit realizado na `main` preservando a tag `v0.4` intacta em `b4a69a7`.

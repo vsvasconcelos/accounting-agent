@@ -75,6 +75,38 @@ Conforme registrado no [**ADR-0001**](docs/adr/0001-uso-de-adrs-e-spec-driven-de
 
 ---
 
+## 📦 Pacotes e Módulos (`src/accounting_agent/`)
+
+Em Python, **pacotes** são pastas com `__init__.py` que separam responsabilidades coesas do agente, enquanto **módulos** são arquivos `.py` individuais. No **AccountingAgent**, o fluxo de execução corre de cima para baixo (`cli`/`config` → `agents` → `llm`/`tools` → `skills` determinísticas):
+
+```text
+src/accounting_agent/                   # [pacote raiz] Pacote principal do AccountingAgent v0.4
+├── __init__.py                         # [módulo] Inicializador do pacote raiz
+├── __main__.py                         # [módulo] Ponto de entrada para `python -m accounting_agent`
+├── cli.py                              # [módulo] CLI `accounting-agent`, parsing de argumentos e exit code 0/1
+├── config.py                           # [módulo] Carregamento de `.env` (`Settings`) e proteção da chave (`SecretStr`)
+├── llm/                                # [subpacote] Integração com provedores de LLM
+│   ├── __init__.py                     # [módulo] Inicializador do subpacote `llm`
+│   └── openrouter.py                   # [módulo] Factory `create_openrouter_llm` (`ChatOpenAI` via OpenRouter)
+├── agents/                             # [subpacote] Planejamento, agent loop e observabilidade
+│   ├── __init__.py                     # [módulo] Inicializador do subpacote `agents`
+│   ├── prompts.py                      # [módulo] Prompts `PLANNER_*` e `AGENT_*` (nunca embute o plano de contas)
+│   ├── planner.py                      # [módulo] Plano ordenado pré-execução via `with_structured_output(ExecutionPlan)`
+│   ├── loop.py                         # [módulo] Agent loop controlado (máx. 8 iterações, retries 2x validação / 1x técnico)
+│   └── evidence.py                     # [módulo] Gravação cronológica (terminal + Markdown) com sanitização `[REDACTED]`
+├── tools/                              # [subpacote] Ferramentas expostas ao LLM via function calling
+│   ├── __init__.py                     # [módulo] Inicializador do subpacote `tools`
+│   └── accounting_tools.py             # [módulo] `StructuredTool`s `consultar_plano_de_contas` e `registrar_lancamento_contabil`
+└── skills/                             # [subpacote] Domínio contábil e validações determinísticas puras
+    ├── __init__.py                     # [módulo] Inicializador do subpacote `skills`
+    ├── models.py                       # [módulo] Modelos Pydantic v2 com `Decimal` (`ROUND_HALF_UP`) e selo de validação
+    ├── chart_of_accounts.py            # [módulo] Leitura e filtro do `data/plano_de_contas.json` (7 contas, fora do prompt)
+    ├── double_entry.py                 # [módulo] Validador determinístico de partidas dobradas (débito == crédito)
+    └── ledger.py                       # [módulo] Repositório de lançamentos (`output/lancamentos.json` ou `in_memory=True`)
+```
+
+---
+
 ## 🏗️ Arquitetura Visual (`v0.4`)
 
 Os diagramas abaixo são rastreados diretamente no código-fonte de `src/accounting_agent/` (gerados sob demanda com [Archify](https://github.com/tt-a1i/archify) fora das dependências do `pyproject.toml`). Enquanto [`docs/adr/`](docs/adr/) preserva o *porquê* das decisões arquiteturais, estes diagramas mostram o *como* vigente do marco `v0.4`. Para o mapa completo dos 13 módulos, fluxo ponta a ponta em ASCII e suíte de testes, consulte o guia arquitetural em [`docs/arquitetura/README.md`](docs/arquitetura/README.md).
@@ -90,6 +122,11 @@ Os diagramas abaixo são rastreados diretamente no código-fonte de `src/account
 [![Fluxo do Agent Loop — AccountingAgent v0.4](assets/v0.4-agent-loop.svg)](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-agent-loop.html)
 
 *Clique na imagem para explorar a versão interativa ([HTML standalone](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/v0.4-agent-loop.html)) mostrando planejamento explícito, function calling, retries diferenciados (`2x` validação / `1x` técnico) e limite de `8` iterações.*
+
+### Diagnóstico Arquitetural — Code Analysis (`v0.4`)
+
+- **Visão alinhada ao diagrama:** [Architecture Diagnosis (GitHub Pages)](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/code-analysis/architecture.html) *(cópia local em [`docs/arquitetura/code-analysis/architecture.html`](docs/arquitetura/code-analysis/architecture.html))*
+- **Workbench interativo (Atlas + Achados):** [Code Analysis Workbench (GitHub Pages)](https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/code-analysis/analysis/repo.analysis.html) *(cópia local em [`docs/arquitetura/code-analysis/analysis/repo.analysis.html`](docs/arquitetura/code-analysis/analysis/repo.analysis.html))*
 
 ---
 

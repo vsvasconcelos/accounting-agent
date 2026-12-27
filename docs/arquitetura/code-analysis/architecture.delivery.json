@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "177f410f-cf65-4cac-b242-3ceb5aa4b568",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/vsvasconcelos/projetos/accounting-agent/.archify/code-analysis/.analysis-input-c9253301bfc394b402f409ac.json",
+  "output": "/home/vsvasconcelos/projetos/accounting-agent/.archify/code-analysis/architecture.html",
+  "specification": {
+    "sha256": "5dea77b315164558cd3124e6aa7f2b4df112fcb39011e63d8cda27b4af3ac297",
+    "bytes": 5929
+  },
+  "artifact": {
+    "sha256": "0098f53f43a9f3ab8b0a2028856d2ff609f2e073a523b3ee98c5a0fc6f5ff11f",
+    "bytes": 1238521
+  }
+}
