@@ -326,4 +326,11 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Copiado `.archify/code-analysis/` para `docs/arquitetura/code-analysis/` (incluindo `architecture.html` e `analysis/repo.analysis.html`, verificado sem segredos).
   - Atualizado `README.md` com a nova seção `## 📦 Pacotes e Módulos (src/accounting_agent/)` (introdução didática + árvore ASCII completa anotada) e subseção de Diagnóstico Arquitetural apontando para `https://vsvasconcelos.github.io/accounting-agent/docs/arquitetura/code-analysis/architecture.html` e `analysis/repo.analysis.html`.
   - Validados todos os `20` links relativos do `README.md`, preservando `src/`, `pyproject.toml` e tag `v0.4` (`b4a69a7`).
-  - Commit realizado na `main` preservando a tag `v0.4` intacta em `b4a69a7`.
+  - Commit realizado na `main` preservando a tag `v0.4` intacta em `b4a69a7` (`a4c5728`, publicado em `origin/main`).
+
+### Guia didático de leitura do código (`docs/arquitetura/guia-do-codigo.md`)
+- **Pedido:** criar o *Code Walkthrough* completo da `v0.4` em `docs/arquitetura/guia-do-codigo.md` em 4 blocos (com resumo, passo a passo, glossário de conceitos e 3 perguntas de revisão recolhíveis por bloco), conectá-lo discretamente em `docs/arquitetura/README.md` e `README.md`, atualizar o histórico e pausar antes de commitar.
+- **Ações:**
+  - Criado `docs/arquitetura/guia-do-codigo.md` baseado diretamente no código atual em `src/accounting_agent/` e `data/plano_de_contas.json`, sem alterar `src/` ou `tests/`.
+  - Adicionados links discretos em `docs/arquitetura/README.md` e `README.md` e validados todos os `81` links relativos.
+  - Removidos `5` espaços em branco no fim de linha (`W291`) nos comentários de estudo em `__main__.py` e `cli.py`, validados `ruff check` (`0` erros) e `pytest -v` (`29/29`), e realizado commit de todos os arquivos na `main` preservando a tag `v0.4` intacta em `b4a69a7`.

@@ -60,7 +60,8 @@ def run_accounting_agent(
 ) -> ExecutionTrace:
     """Executa o workflow completo: validação, plano explícito, loop e evidência.
 
-    Efeitos colaterais: realiza chamadas de rede ao LLM (OpenRouter via LangChain),
+    Efeitos colaterais ("side effect" - é tudo o que uma função faz no "mundo externo":
+    realiza chamadas de rede ao LLM (OpenRouter via LangChain),
     lê o plano de contas em disco, persiste lançamentos aprovados e grava arquivo
     Markdown de evidência (exceto quando repositórios/recorder são injetados).
 

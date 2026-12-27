@@ -17,6 +17,8 @@ from accounting_agent.agents.loop import run_accounting_agent
 from accounting_agent.config import load_settings
 
 
+# Monta o "tradutor" da linha de comando: transforma o texto digitado no terminal em
+# argumentos validados e tipados (str, int, Path) e gera o --help automaticamente.
 def build_parser() -> argparse.ArgumentParser:
     """Constrói o parser ``argparse`` da CLI ``accounting-agent``.
 
@@ -58,8 +60,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     """Ponto de entrada principal da CLI ``accounting-agent``.
 
-    Efeitos colaterais: lê variáveis de ambiente/``.env``, executa o workflow
-    completo (chamadas ao LLM e I/O de evidências/lançamentos) e imprime logs.
+    Efeitos colaterais ("side effects" - indica tudo o que a função altera, lê ou
+    dispara fora do seu próprio escopo local): lê variáveis de ambiente/``.env``,
+    executa o workflow completo (chamadas ao LLM e I/O de evidências/lançamentos) e
+    imprime logs.
 
     Args:
         argv: Lista opcional de argumentos CLI; quando ``None``, usa ``sys.argv``.
@@ -68,6 +72,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         ``0`` quando ``status_final == "sucesso"``; ``1`` em qualquer encerramento
         por erro, entrada inválida ou limite de iterações.
     """
+
+
+    # Instancia o parser com as regras de argumentos e flags aceitos pela CLI.
     parser = build_parser()
     args = parser.parse_args(argv)
 
@@ -81,7 +88,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.ledger_path is not None:
         overrides["ledger_output_path"] = args.ledger_path
 
+    # Desempacota o dicionario em argumentos nomeados (flags da CLI sobrescrevem o .env).
     settings = load_settings(**overrides)
+    # Dispara o workflow agêntico (planejamento, loop com ferramentas e validação) e
+    # recebe o ExecutionTrace com o status final, plano, chamadas e lançamento gerado.
     trace = run_accounting_agent(args.operacao, settings=settings)
     return 0 if trace.status_final == "sucesso" else 1
 

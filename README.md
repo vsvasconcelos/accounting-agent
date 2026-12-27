@@ -236,7 +236,7 @@ pytest -m live -s -v
 
 ## 📚 Documentação e Experimentos
 
-- **Arquitetura e Mapa do Código (`v0.4`):** guia consolidado dos 13 módulos, fluxo ponta a ponta, diagramas Archify e testes em [`docs/arquitetura/README.md`](docs/arquitetura/README.md).
+- **Arquitetura e Mapa do Código (`v0.4`):** guia consolidado dos 13 módulos, fluxo ponta a ponta, diagramas Archify e testes em [`docs/arquitetura/README.md`](docs/arquitetura/README.md), e leitura guiada passo a passo (*Code Walkthrough*) em [`docs/arquitetura/guia-do-codigo.md`](docs/arquitetura/guia-do-codigo.md).
 - **Especificações e Planos (SDD):** índice navegável por ciclo/feature em [`specs/README.md`](specs/README.md).
 - **Decisões Arquiteturais (ADRs):** histórico de decisões em [`docs/adr/`](docs/adr/).
 - **Experimentos e Histórico:** registros de experimentos em [`docs/`](docs/) e histórico contínuo em [`docs/historico-interacoes.md`](docs/historico-interacoes.md).

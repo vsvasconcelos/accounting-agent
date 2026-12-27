@@ -125,6 +125,7 @@ Usuário (CLI: `accounting-agent "..."` ou `python -m accounting_agent "..."`)
 
 ## Relação com os Demais Documentos
 
+- **Guia didático do código (*Code Walkthrough*):** [`docs/arquitetura/guia-do-codigo.md`](guia-do-codigo.md) (leitura passo a passo em 4 blocos com glossário e perguntas de revisão).
 - **O que especificamos:** [`specs/README.md`](../../specs/README.md) (`spec.md`, `plan.md`, `data-model.md`, `contracts/`, `tasks.md`).
 - **Por que decidimos:** [`docs/adr/README.md`](../adr/README.md) (`ADR-0001`, `ADR-0002`, `ADR-0003`).
 - **Relatório do Ciclo 1:** [`docs/desafio_1/relatorio_final.md`](../desafio_1/relatorio_final.md).
