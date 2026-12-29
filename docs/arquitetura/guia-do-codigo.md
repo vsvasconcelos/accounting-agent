@@ -214,5 +214,6 @@ Conduz o ciclo completo do agente (*agent loop*) com limite rígido de iteraçõ
 
 ## Próximos passos de estudo
 
+- Para experimentar os 4 blocos interativamente (localmente no `.venv` ou no Google Colab), abra o notebook [`docs/testes/accounting_agent_v0.4_lab.ipynb`](../testes/accounting_agent_v0.4_lab.ipynb).
 - Para visualizar as conexões entre estes módulos em gráficos interativos, abra [`docs/arquitetura/README.md`](README.md).
 - Para ver cada regra testada na prática, leia os testes em [`tests/unit/`](../../tests/unit/) e [`tests/integration/test_agent_loop_resilience.py`](../../tests/integration/test_agent_loop_resilience.py).
