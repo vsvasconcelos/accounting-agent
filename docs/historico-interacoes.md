@@ -345,4 +345,12 @@ Registro cronológico e resumido das interações, decisões técnicas, entregas
   - Criado `docs/testes/accounting_agent_v0.4_lab.ipynb` (`nbformat 4`, saídas limpas, zero credenciais ou caminhos pessoais) cobrindo preparação Colab/Local, Bloco 1 (`config.py` + `SecretStr`), Bloco 2 (`plano_de_contas.json`, `chart_of_accounts.py`, `validate_double_entry` com `Decimal` e `LedgerRepository(in_memory=True)`), Bloco 3 (`create_accounting_tools`, invariante de prompt limpo e `generate_execution_plan` opcional) e Bloco 4 (`run_accounting_agent`, inspeção de `ExecutionTrace` e exibição da evidência Markdown).
   - Adicionado link curto para o notebook em `docs/arquitetura/guia-do-codigo.md`.
   - Validados JSON `nbformat 4`, sintaxe AST de todas as células de código, execução limpa das 6 células offline e links relativos; ajustado Bloco 0 para incluir `Path.cwd() / "src"` dinamicamente no `sys.path` (evitando `ModuleNotFoundError` após `pip install -e .` no Google Colab sem reiniciar o runtime).
-  - Commit realizado na `main` preservando a tag `v0.4` intacta em `b4a69a7`.
+  - Commit realizado na `main` preservando a tag `v0.4` intacta em `b4a69a7` (`8b3179e`, publicado em `origin/main`).
+
+---
+
+## 2026-12-30
+
+### Atualização do mapa mental (`index.html`)
+- **Pedido:** commitar atualização do mapa mental interativo (`index.html`).
+- **Ações:** commit realizado na `main` incluindo `index.html` e `docs/historico-interacoes.md`, preservando a tag `v0.4` intacta em `b4a69a7`.
